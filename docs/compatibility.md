@@ -126,9 +126,9 @@ requests spellchecking.
 
 These results **do not reproduce issue #34** in this x86_64 emulator, even
 at the reporter's original commit. They do **not** establish compatibility
-with a physical Pixel 9 running GrapheneOS. The original report remains
-open pending device-specific investigation; `PROCESS_TEXT` and IME were
-not tested as part of this emulator comparison.
+with a physical Pixel 9 running GrapheneOS. The original report was later closed after the keyboard-dependent cause
+was identified (see below); `PROCESS_TEXT` and IME were not tested as
+part of this emulator comparison.
 
 ### Pixel 9, GrapheneOS Android 17 (reporter follow-up, 2026-11-27)
 
@@ -168,11 +168,30 @@ change is warranted from the current evidence. The FUTO upstream issue
 remains open; Grammalecte issue #34 was closed on 2026-11-27 after the
 keyboard-dependent cause was identified. Diagnostic improvements are tracked
 in [issue #126](https://github.com/zefutoff/grammalecte-android/issues/126).
-The diagnostic implementation in draft [PR #128](https://github.com/zefutoff/grammalecte-android/pull/128)
-uses the selected IME's public suppression declaration on API 31+; automated
-instrumentation has passed, but physical acceptance and merge remain pending.
+The diagnostic implementation in [PR #128](https://github.com/zefutoff/grammalecte-android/pull/128)
+was merged on 2026-11-30 at `0b5f389`, and issue #126 was closed after
+successful post-merge CI and CodeQL. The selected IME's public suppression
+declaration is read on API 31+; earlier versions report unknown.
 This does not restore native spellchecking in FUTO Keyboard. `PROCESS_TEXT`
-and IME behavior with FUTO Keyboard were not separately tested in the report.
+and IME behavior with FUTO Keyboard were not separately tested in the
+original Pixel 9 report.
+
+### Physical keyboard diagnostic acceptance (2026-11-30)
+
+The maintainer tested DEV head `a8bc53e` on a Samsung phone with the
+synthetic suppressing IME, **FUTO Keyboard v0.1.30**, and Samsung Keyboard.
+The exact device OS build was not recorded. Screenshots confirmed warnings
+on the home and correction status screens with FUTO selected; the service
+remained activated and selected. The maintainer confirmed advanced
+diagnostics, warning persistence when dismissing the picker, disappearance
+when returning to Samsung Keyboard, and light/dark theme acceptance.
+With Samsung Keyboard, two native `SuggestionSpan` entries were observed;
+selected-text correction and the Grammalecte correction IME were also
+reported working. See the [acceptance checkpoint in PR #128](https://github.com/zefutoff/grammalecte-android/pull/128).
+
+This verifies the diagnostic on the tested phone, not native spellchecking
+with FUTO, universal GrapheneOS compatibility, or a new release. Automated
+instrumentation passed on API 26/35/37 before merge.
 
 ## Compatibility matrix
 
