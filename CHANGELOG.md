@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Warn when the selected keyboard declares that it disables Android's
+  system spellchecker on Android 12 and newer. The warning refreshes when
+  changing keyboards and offers a keyboard picker; older Android versions
+  report detection as unavailable. Validated with FUTO Keyboard v0.1.30
+  and Samsung Keyboard (#126, #128).
+
 ### Changed
 
 - Modernized the main dashboard with Jetpack Compose and Material 3,
@@ -33,7 +41,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Known limitations
 
 - GrapheneOS Android 17 native spell-checker issue on a physical
-  Pixel 9 remains under investigation (#34).
+  Pixel 9 was subsequently attributed to FUTO Keyboard (#34); switching
+  to AOSP restored suggestions. The upstream restriction remains open
+  (futo-org/android-keyboard#1334). The diagnostic is added in Unreleased.
 - Samsung Messages can append PROCESS_TEXT results instead of
   replacing the selection (#50); IME replacement is the tested fallback.
 
