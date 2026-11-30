@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Edit existing personal dictionary words in a prefilled dialog, with validation,
+  duplicate feedback and a single offline dictionary update (#120).
 - Warn when the selected keyboard declares that it disables Android's
   system spellchecker on Android 12 and newer. The warning refreshes when
   changing keyboards and offers a keyboard picker; older Android versions

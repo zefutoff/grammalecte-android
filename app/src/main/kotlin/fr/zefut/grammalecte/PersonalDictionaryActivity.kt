@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import fr.grammalecteandroid.engine.GrammalecteQuickJsEngine
+import fr.grammalecteandroid.engine.PersonalDictionaryEditResult
 import java.util.concurrent.Executors
 
 class PersonalDictionaryActivity : ComponentActivity() {
@@ -19,6 +20,7 @@ class PersonalDictionaryActivity : ComponentActivity() {
         }
 
     private var input by mutableStateOf("")
+    private var edit by mutableStateOf<DictionaryEditState?>(null)
     private var words by mutableStateOf<List<String>>(emptyList())
     private var status by mutableStateOf("Chargement…")
     private var statusIsError by mutableStateOf(false)
@@ -31,6 +33,9 @@ class PersonalDictionaryActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         input = savedInstanceState?.getString(STATE_INPUT).orEmpty()
+        savedInstanceState?.getString(STATE_EDIT_ORIGINAL)?.let { original ->
+            edit = DictionaryEditState(original, savedInstanceState.getString(STATE_EDIT_INPUT) ?: original)
+        }
         setContent {
             PersonalDictionaryScreen(
                 input = input,
@@ -38,12 +43,17 @@ class PersonalDictionaryActivity : ComponentActivity() {
                 status = status,
                 statusIsError = statusIsError,
                 busy = busy,
+                edit = edit,
                 onInputChange = {
                     input = it
                     if (statusIsError) renderWords(words)
                 },
                 onAdd = { addWord() },
                 onRemove = { removeWord(it) },
+                onEdit = { edit = DictionaryEditState(it, it) },
+                onEditInputChange = { edit = edit?.copy(input = it, error = null) },
+                onEditConfirm = { editWord() },
+                onEditCancel = { if (!busy) edit = null },
                 onBack = { finish() },
             )
         }
@@ -52,6 +62,10 @@ class PersonalDictionaryActivity : ComponentActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putString(STATE_INPUT, input)
+        edit?.let {
+            outState.putString(STATE_EDIT_ORIGINAL, it.original)
+            outState.putString(STATE_EDIT_INPUT, it.input)
+        }
         super.onSaveInstanceState(outState)
     }
 
@@ -74,22 +88,10 @@ class PersonalDictionaryActivity : ComponentActivity() {
 
     private fun addWord() {
         val word = input.trim()
-        when {
-            word.isEmpty() -> {
-                statusIsError = true
-                status = "Saisissez un mot."
-                return
-            }
-            word.length > 64 -> {
-                statusIsError = true
-                status = "Le mot ne doit pas dépasser 64 caractères."
-                return
-            }
-            word.any(Char::isWhitespace) -> {
-                statusIsError = true
-                status = "Ajoutez un seul mot à la fois."
-                return
-            }
+        wordValidationError(word)?.let { error ->
+            statusIsError = true
+            status = error
+            return
         }
 
         busy = true
@@ -109,12 +111,69 @@ class PersonalDictionaryActivity : ComponentActivity() {
                         input = ""
                         renderWords(updatedWords)
                         busy = false
-                        status = if (added) "Mot ajouté." else "Ce mot est déjà dans le dictionnaire."
+                        status = if (added) "Mot ajouté." else DUPLICATE_MESSAGE
                         statusIsError = !added
                     }.onFailure { showError(it) }
             }
         }
     }
+
+    private fun editWord() {
+        if (busy) return
+        val draft = edit ?: return
+        val replacement = draft.input.trim()
+        wordValidationError(replacement)?.let { error ->
+            edit = draft.copy(error = error)
+            return
+        }
+
+        busy = true
+        edit = draft.copy(error = null)
+        executor.execute {
+            val result =
+                runCatching {
+                    val currentEngine = currentEngine()
+                    val outcome = currentEngine.replacePersonalDictionaryWord(draft.original, replacement)
+                    outcome to currentEngine.personalDictionaryWords()
+                }
+            mainHandler.post {
+                if (destroyed) return@post
+                busy = false
+                result
+                    .onSuccess { (outcome, updatedWords) ->
+                        renderWords(updatedWords)
+                        when (outcome) {
+                            PersonalDictionaryEditResult.REPLACED -> {
+                                edit = null
+                                status = "Mot modifié."
+                            }
+                            PersonalDictionaryEditResult.UNCHANGED -> {
+                                edit = null
+                                status = "Mot inchangé."
+                            }
+                            PersonalDictionaryEditResult.DUPLICATE -> {
+                                edit = draft.copy(error = DUPLICATE_MESSAGE)
+                            }
+                            PersonalDictionaryEditResult.MISSING -> {
+                                edit = null
+                                status = "Le mot d’origine n’est plus dans le dictionnaire."
+                                statusIsError = true
+                            }
+                        }
+                    }.onFailure {
+                        edit = draft.copy(error = "Impossible de modifier ce mot. Réessayez.")
+                    }
+            }
+        }
+    }
+
+    private fun wordValidationError(word: String): String? =
+        when {
+            word.isEmpty() -> "Saisissez un mot."
+            word.length > 64 -> "Le mot ne doit pas dépasser 64 caractères."
+            word.any(Char::isWhitespace) -> "Saisissez un seul mot à la fois."
+            else -> null
+        }
 
     private fun removeWord(word: String) {
         busy = true
@@ -178,5 +237,8 @@ class PersonalDictionaryActivity : ComponentActivity() {
 
     private companion object {
         const val STATE_INPUT = "personal_dictionary_input"
+        const val STATE_EDIT_ORIGINAL = "personal_dictionary_edit_original"
+        const val STATE_EDIT_INPUT = "personal_dictionary_edit_input"
+        const val DUPLICATE_MESSAGE = "Ce mot est déjà dans le dictionnaire."
     }
 }
