@@ -1,10 +1,24 @@
 # Grammalecte Android - Project State
 
-> **Latest verified checkpoint:** 2026-11-27 (Europe/Paris).
+> **Latest verified checkpoint:** 2026-11-30 (Europe/Paris).
 > **Repository:** https://github.com/zefutoff/grammalecte-android
-> **Reference `main` commit:** `7e90179f578e21cf1032c38a530400c7b45c6d22` (PR #125 squash merge, 2026-11-27).
-> **Historical context:** Earlier 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
+> **Reference `main` commit:** `3ae8e83fcd1796d27e09be5a10704e1867de2ec2` (PR #124 squash merge, 2026-11-30).
+> **Historical context:** Earlier 2026-11-27 (keyboard compatibility), 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
 > **Change policy:** Verify live GitHub state before operations; this documentation records evidence, not approval to merge, close issues, release builds or change CI.
+
+## Current operational checkpoint — 2026-11-30 (selected-text correction merge)
+
+| Area | Verified state | Next action / gate |
+| --- | --- | --- |
+| **Selected-text correction / PR #124 / issue #117** | [PR #124](https://github.com/zefutoff/grammalecte-android/pull/124) was **squash-merged** into `main` at [`3ae8e83f`](https://github.com/zefutoff/grammalecte-android/commit/3ae8e83fcd1796d27e09be5a10704e1867de2ec2) on 2026-11-30, after explicit maintainer authorization. Active `ProcessTextActivity` now uses Compose Material 3. Editable host results, read-only copy, separate clipboard fallback, original selection and revision-safe suggestions, asynchronous engine lifecycle and metadata-only diagnostics are preserved by design and tested. | [Issue #117](https://github.com/zefutoff/grammalecte-android/issues/117) is still **open** at this checkpoint; confirm post-merge quality before closing it. The known Samsung Messages limitation [#50](https://github.com/zefutoff/grammalecte-android/issues/50) remains separate. |
+| **Automated and physical acceptance** | Final PR head `f1ac2bf1b23b7f994d745743b607c094b79eb2f2` passed [CI](https://github.com/zefutoff/grammalecte-android/actions/runs/45513200367), [CodeQL](https://github.com/zefutoff/grammalecte-android/actions/runs/45513200483) and [instrumentation API 26/35/37](https://github.com/zefutoff/grammalecte-android/actions/runs/45513200362); both Debug and unsigned Release APKs passed the no-`INTERNET` check. The maintainer [reported full physical DEV acceptance](https://github.com/zefutoff/grammalecte-android/pull/124#issuecomment-7290649743) on 2026-11-30 covering supported hosts, replace/copy/fallback, suggestion reanalysis, navigation, themes, scaling, keyboard, scrolling and accessibility. A dark-theme screenshot accompanies the reported acceptance; it does not independently prove every host outcome. | Post-merge [CI](https://github.com/zefutoff/grammalecte-android/actions/runs/46504572999) and [CodeQL](https://github.com/zefutoff/grammalecte-android/actions/runs/46504573824) on `3ae8e83f` were **in progress** when checked; verify their final conclusions independently. |
+| **Material 3 modernization / parent #89** | All six active app screens identified in the prior migration plan (home, correction status, setup guide, personal dictionary, rule settings, selected-text correction) have now been migrated and their individual physical acceptance reported. [Issue #89](https://github.com/zefutoff/grammalecte-android/issues/89) remains **open**. | Verify parent acceptance criteria as a whole, including representative before/after screenshots in both themes and consistent diagnostics presentation; do not close #89 based solely on the last child PR. |
+| **Other active work** | [PR #127](https://github.com/zefutoff/grammalecte-android/pull/127) was verified merged; #34 remains historical and #126 / draft #128 remains the separate keyboard diagnostic enhancement pending physical DEV acceptance. [PR #129](https://github.com/zefutoff/grammalecte-android/pull/129) and [PR #130](https://github.com/zefutoff/grammalecte-android/pull/130) are open dependency updates. Draft [PR #119](https://github.com/zefutoff/grammalecte-android/pull/119) also remains open; reconcile its scope with #128 separately. [#120](https://github.com/zefutoff/grammalecte-android/issues/120) is the deferred dictionary editing enhancement. | Finish #117 post-merge verification and parent #89 acceptance; then continue #126/#128 and review dependency PRs separately. No automatic merge of unrelated work. |
+| **Release status** | #124 is an accepted DEV feature and a code merge, **not** a new signed or published release. Offline operation and the production/DEV identity boundary remain invariants. | Keep versioning, signing, release acceptance and distribution independent. |
+
+The earlier checkpoints below remain historical; their pending selected-text UI migration statements are superseded by this checkpoint.
+
+---
 
 ## Issue #34 checkpoint — 2026-11-27 (FUTO Keyboard identified)
 
