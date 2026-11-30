@@ -43,10 +43,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Always expose candidate changes, even when a build task fails.
+          report_candidate_checksums() {
+            echo 'BEGIN_VERIFICATION_METADATA_DIFF'
+            git diff --no-ext-diff -- gradle/verification-metadata.xml
+            echo 'END_VERIFICATION_METADATA_DIFF'
+          }
+          trap report_candidate_checksums EXIT
           make refresh-verification-metadata
-          echo 'BEGIN_VERIFICATION_METADATA_DIFF'
-          git diff --no-ext-diff -- gradle/verification-metadata.xml
-          echo 'END_VERIFICATION_METADATA_DIFF'
+          ./gradlew --no-daemon --write-verification-metadata sha256 :app:assembleRelease
           # Do not let a run with locally regenerated metadata count as validation.
           exit 1
 

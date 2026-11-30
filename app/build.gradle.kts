@@ -7,7 +7,11 @@ plugins {
 
 android {
     namespace = "fr.zefut.grammalecte"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     testBuildType = "dev"
 
     buildFeatures {
@@ -89,7 +93,7 @@ kotlin {
 }
 
 dependencies {
-    // Compose 1.12 requires compileSdk 37; keep targetSdk 36 and Android 8 minimum.
+    // Compose 1.13 requires compileSdk 37.1; keep targetSdk 36 and Android 8 minimum.
     val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
     implementation(composeBom)
     androidTestImplementation(composeBom)
