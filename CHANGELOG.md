@@ -6,10 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+Changes merged after the published v1.0.0 tag; not yet released.
+
 ### Added
 
+- Permanent side-by-side DEV build (`fr.zefut.grammalecte.dev`) with a
+  distinct label and orange launcher icon; the local install helper defaults
+  to DEV without replacing the production app (#93).
 - Edit existing personal dictionary words in a prefilled dialog, with validation,
-  duplicate feedback and a single offline dictionary update (#120).
+  duplicate feedback and a single offline dictionary update (#120, #134).
 - Warn when the selected keyboard declares that it disables Android's
   system spellchecker on Android 12 and newer. The warning refreshes when
   changing keyboards and offers a keyboard picker; older Android versions
@@ -18,17 +23,37 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Modernized the main dashboard with Jetpack Compose and Material 3,
-  including light/dark themes and responsive layout.
-- Preserved the existing correction, setup and settings workflows.
-- Moved application instrumentation to the isolated DEV build variant,
-  allowing tests to run without replacing the signed application.
+- Reworked first-run onboarding into three accessible steps with live
+  activation status, settings-return refresh and optional IME setup (#88, #95).
+- Completed the Jetpack Compose Material 3 migration of the six active app
+  screens and advanced diagnostics: home and diagnostics (#96), correction
+  status (#104), setup (#107), personal dictionary (#118), correction rules
+  (#122) and selected-text correction (#124; parent #89). Light/dark themes, enlarged text, navigation
+  and existing Android correction/settings workflows are preserved; the
+  diagnostic editor remains native for framework spellchecking tests.
+- Moved application instrumentation to the isolated DEV build variant.
 - Updated the runtime SBOM validator and third-party notices for
   AndroidX and Jetpack Compose dependencies.
-- Upgraded the Compose BOM to 2026.09.00 (Compose 1.12.1) and QuickJS-KT
-  to 1.0.18; raised compileSdk to 37 while preserving targetSdk 36 and
-  minSdk 26. Confirmed CI, CodeQL and Android 26/35/37 instrumentation.
+- Upgraded QuickJS-KT to 1.0.18 (#108), Android Gradle Plugin to 9.5.3
+  and Compose BOM to 2026.11.01 (Compose 1.13), with compileSdk 37.1
+  across Android modules; targetSdk 36 and minSdk 26 remain unchanged
+  (#130). Gradle remains 9.6.1.
 
+### Fixed
+
+- Improved the contrast of native spelling suggestion popups in the
+  diagnostic editor in dark mode (#90, #92).
+- Compacted correction IME actions and spacing while preserving minimum
+  48dp touch targets and large-text support (#91, #94).
+
+### Known limitations
+
+- The FUTO Keyboard restriction is diagnosed, not bypassed or fixed upstream
+  (#34, #126; futo-org/android-keyboard#1334).
+- Samsung Messages can insert a PROCESS_TEXT correction after the original
+  selection; the independent provider reproduced this on the tested device.
+  Use the validated IME replacement or explicit manual copy/paste fallback (#50).
+  The precise host implementation remains unknown.
 
 ## [1.0.0]
 
