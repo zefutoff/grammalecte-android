@@ -62,7 +62,7 @@ def decode(body):
 def issue_body(state):
     return (
         f"Upstream public MR: {MR_URL}\n\n"
-        "Automatically checked every six hours. Subscribe to this issue for updates. "
+        "Checked on demand while scheduled polling is paused. Subscribe to this issue for updates. "
         "No GitLab credentials are used.\n\n"
         f"- State: **{state['state']}**\n"
         f"- Merge status: **{state['merge_status'] or 'unchecked'}**\n"

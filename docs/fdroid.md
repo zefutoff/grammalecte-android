@@ -127,7 +127,11 @@ A successful pipeline is not inclusion approval.
 
 ## Remaining work
 
-The maintainer plans to revisit the submission in January 2027.
+The maintainer plans to renew the submission in late December 2026,
+subject to confirming the applicable waiting period and upstream feedback.
+The stable v1.0.0 release was published on 2026-10-31; three calendar
+months from that date fall on 2027-01-31. The starting date of any
+upstream waiting period must be confirmed before resubmission.
 
 1. Read the upstream closure feedback and confirm whether to reopen the
    original MR or submit a replacement; do not assume why it closed.
@@ -139,9 +143,10 @@ The maintainer plans to revisit the submission in January 2027.
 4. Address upstream feedback, obtain approval and verify actual catalog publication.
 5. Verify the distributed APK and subsequent signature-compatible updates.
 
-The existing monitor targets the closed MR. Proposed maintenance: pause
-scheduled polling while the submission is deferred, retain manual dispatch,
-and restore or retarget monitoring when submission work resumes.
+The existing monitor targets the closed MR. Scheduled polling is paused
+while the submission is deferred; manual dispatch remains available.
+Restore or retarget scheduled monitoring only after the renewed upstream
+submission is made.
 See issue #85 for tracking.
 
 Passing CI alone does not imply acceptance into the official catalog.

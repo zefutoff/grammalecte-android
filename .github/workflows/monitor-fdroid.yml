@@ -2,8 +2,8 @@ name: Monitor F-Droid inclusion MR
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 */6 * * *'
+  # Scheduled polling is paused until a renewed upstream submission.
+  # Restore the former six-hour schedule after reviewing the MR target.
 
 permissions:
   contents: read
