@@ -11,6 +11,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollToNode
@@ -162,12 +163,16 @@ class AccessibilityInstrumentedTest {
             composeRule.onNodeWithTag("dictionary-heading").assert(
                 SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading),
             )
-            composeRule.onNodeWithTag("dictionary-status").assert(
+            composeRule.waitUntil(30_000) {
+                composeRule.onAllNodesWithTag("dictionary-count").fetchSemanticsNodes().isNotEmpty()
+            }
+            composeRule.onNodeWithTag("dictionary-count").assert(
                 SemanticsMatcher.expectValue(
                     SemanticsProperties.LiveRegion,
                     LiveRegionMode.Polite,
                 ),
             )
+            composeRule.onNodeWithTag("dictionary-search").assertExists()
         }
     }
 

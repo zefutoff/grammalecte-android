@@ -19,9 +19,10 @@ class PersonalDictionaryActivity : ComponentActivity() {
             Thread(runnable, "GrammalectePersonalDictionary")
         }
 
-    private var input by mutableStateOf("")
+    private var query by mutableStateOf("")
+    private var add by mutableStateOf<DictionaryAddState?>(null)
     private var edit by mutableStateOf<DictionaryEditState?>(null)
-    private var words by mutableStateOf<List<String>>(emptyList())
+    private var words by mutableStateOf<List<String>?>(null)
     private var status by mutableStateOf("Chargement…")
     private var statusIsError by mutableStateOf(false)
     private var busy by mutableStateOf(true)
@@ -32,25 +33,29 @@ class PersonalDictionaryActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        input = savedInstanceState?.getString(STATE_INPUT).orEmpty()
+        query = savedInstanceState?.getString(STATE_QUERY).orEmpty()
+        savedInstanceState?.getString(STATE_ADD_INPUT)?.let { draft ->
+            add = DictionaryAddState(draft)
+        }
         savedInstanceState?.getString(STATE_EDIT_ORIGINAL)?.let { original ->
             edit = DictionaryEditState(original, savedInstanceState.getString(STATE_EDIT_INPUT) ?: original)
         }
         setContent {
             PersonalDictionaryScreen(
-                input = input,
+                query = query,
                 words = words,
                 status = status,
                 statusIsError = statusIsError,
                 busy = busy,
+                add = add,
                 edit = edit,
-                onInputChange = {
-                    input = it
-                    if (statusIsError) renderWords(words)
-                },
-                onAdd = { addWord() },
+                onQueryChange = { query = it },
+                onAdd = { if (!busy && edit == null) add = DictionaryAddState() },
+                onAddInputChange = { add = add?.copy(input = it, error = null) },
+                onAddConfirm = { addWord() },
+                onAddCancel = { if (!busy) add = null },
                 onRemove = { removeWord(it) },
-                onEdit = { edit = DictionaryEditState(it, it) },
+                onEdit = { if (!busy && add == null) edit = DictionaryEditState(it, it) },
                 onEditInputChange = { edit = edit?.copy(input = it, error = null) },
                 onEditConfirm = { editWord() },
                 onEditCancel = { if (!busy) edit = null },
@@ -61,7 +66,8 @@ class PersonalDictionaryActivity : ComponentActivity() {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putString(STATE_INPUT, input)
+        outState.putString(STATE_QUERY, query)
+        add?.let { outState.putString(STATE_ADD_INPUT, it.input) }
         edit?.let {
             outState.putString(STATE_EDIT_ORIGINAL, it.original)
             outState.putString(STATE_EDIT_INPUT, it.input)
@@ -87,16 +93,16 @@ class PersonalDictionaryActivity : ComponentActivity() {
     }
 
     private fun addWord() {
-        val word = input.trim()
+        if (busy) return
+        val draft = add ?: return
+        val word = draft.input.trim()
         wordValidationError(word)?.let { error ->
-            statusIsError = true
-            status = error
+            add = draft.copy(error = error)
             return
         }
 
         busy = true
-        statusIsError = false
-        status = "Ajout en cours…"
+        add = draft.copy(error = null)
         executor.execute {
             val result =
                 runCatching {
@@ -106,14 +112,19 @@ class PersonalDictionaryActivity : ComponentActivity() {
                 }
             mainHandler.post {
                 if (destroyed) return@post
+                busy = false
                 result
                     .onSuccess { (added, updatedWords) ->
-                        input = ""
                         renderWords(updatedWords)
-                        busy = false
-                        status = if (added) "Mot ajouté." else DUPLICATE_MESSAGE
-                        statusIsError = !added
-                    }.onFailure { showError(it) }
+                        if (added) {
+                            add = null
+                            status = "Mot ajouté."
+                        } else {
+                            add = draft.copy(error = DUPLICATE_MESSAGE)
+                        }
+                    }.onFailure {
+                        add = draft.copy(error = "Impossible d’ajouter ce mot. Réessayez.")
+                    }
             }
         }
     }
@@ -176,6 +187,7 @@ class PersonalDictionaryActivity : ComponentActivity() {
         }
 
     private fun removeWord(word: String) {
+        if (busy) return
         busy = true
         statusIsError = false
         status = "Suppression en cours…"
@@ -201,16 +213,7 @@ class PersonalDictionaryActivity : ComponentActivity() {
     private fun renderWords(updatedWords: List<String>) {
         words = updatedWords
         statusIsError = false
-        status =
-            if (updatedWords.isEmpty()) {
-                "Aucun mot enregistré."
-            } else {
-                resources.getQuantityString(
-                    R.plurals.personal_dictionary_word_count,
-                    updatedWords.size,
-                    updatedWords.size,
-                )
-            }
+        status = ""
     }
 
     private fun currentEngine(): GrammalecteQuickJsEngine =
@@ -236,7 +239,8 @@ class PersonalDictionaryActivity : ComponentActivity() {
     }
 
     private companion object {
-        const val STATE_INPUT = "personal_dictionary_input"
+        const val STATE_QUERY = "personal_dictionary_query"
+        const val STATE_ADD_INPUT = "personal_dictionary_add_input"
         const val STATE_EDIT_ORIGINAL = "personal_dictionary_edit_original"
         const val STATE_EDIT_INPUT = "personal_dictionary_edit_input"
         const val DUPLICATE_MESSAGE = "Ce mot est déjà dans le dictionnaire."

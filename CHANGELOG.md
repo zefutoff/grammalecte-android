@@ -15,6 +15,8 @@ Changes merged after the published v1.0.0 tag; not yet released.
   to DEV without replacing the production app (#93).
 - Edit existing personal dictionary words in a prefilled dialog, with validation,
   duplicate feedback and a single offline dictionary update (#120, #134).
+- Search personal dictionary entries locally, clear filters and see result counts;
+  add words through a dedicated dialog without losing the active search (#136).
 - Warn when the selected keyboard declares that it disables Android's
   system spellchecker on Android 12 and newer. The warning refreshes when
   changing keyboards and offers a keyboard picker; older Android versions
