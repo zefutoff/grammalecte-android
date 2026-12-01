@@ -10,6 +10,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -80,6 +81,171 @@ class PersonalDictionaryActivityInstrumentedTest {
         } finally {
             preferences.reset()
         }
+    }
+
+    @Test
+    fun searchMatchesSubstringsIgnoresCaseAndSurvivesRecreation() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val preferences = GrammalectePersonalDictionaryPreferences(context)
+        val matching = listOf("Alphaunique", "betaalphaunique")
+        val initial = (matching + (1..18).map { "syntheticword$it" }).sorted()
+        preferences.replace(initial)
+
+        try {
+            ActivityScenario.launch(PersonalDictionaryActivity::class.java).use { scenario ->
+                waitForCount("20 mots enregistrés.")
+                search("ALPHA")
+                waitForCount("Résultats : 2 sur 20")
+                scrollTo("dictionary-edit-Alphaunique")
+                scrollTo("dictionary-edit-betaalphaunique")
+                assertEquals(initial, preferences.words())
+
+                scenario.recreate()
+                waitForCount("Résultats : 2 sur 20")
+                composeRule.onNodeWithTag("dictionary-search").assertTextContains("ALPHA")
+                search("inexistant")
+                waitForCount("Résultats : 0 sur 20")
+                composeRule.onNodeWithTag("dictionary-no-results").assertExists()
+                composeRule.onNodeWithContentDescription("Effacer la recherche").performClick()
+                waitForCount("20 mots enregistrés.")
+                assertEquals(initial, preferences.words())
+            }
+        } finally {
+            preferences.reset()
+        }
+    }
+
+    @Test
+    fun addAndFilteredMutationsPreserveQueryAndStoredWords() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val preferences = GrammalectePersonalDictionaryPreferences(context)
+        val original = "alphasynthétique"
+        val other = "betasynthétique"
+        val added = "alphainédit"
+        val replacement = "gammasynthétique"
+        val initial = listOf(original, other).sorted()
+        preferences.replace(initial)
+
+        try {
+            ActivityScenario.launch(PersonalDictionaryActivity::class.java).use { scenario ->
+                waitForWordCount()
+                search("ALPHA")
+                waitForCount("Résultats : 1 sur 2")
+
+                openAdd()
+                composeRule.onNodeWithTag("dictionary-add-input").performTextReplacement(added)
+                composeRule.onNodeWithText("Annuler").performClick()
+                assertEquals(initial, preferences.words())
+                waitForCount("Résultats : 1 sur 2")
+
+                openAdd()
+                submitAdd("")
+                assertAddError("Saisissez un mot.")
+                submitAdd("a".repeat(65))
+                assertAddError("Le mot ne doit pas dépasser 64 caractères.")
+                submitAdd("deux mots")
+                assertAddError("Saisissez un seul mot à la fois.")
+                submitAdd(other)
+                composeRule.waitUntil(30_000) {
+                    composeRule.onAllNodesWithTag("dictionary-add-error").fetchSemanticsNodes().isNotEmpty()
+                }
+                assertAddError("Ce mot est déjà dans le dictionnaire.")
+                composeRule.onNodeWithTag("dictionary-add-input").assertTextContains(other)
+                assertEquals(initial, preferences.words())
+
+                submitAdd(added)
+                composeRule.waitUntil(30_000) {
+                    composeRule.onAllNodesWithTag("dictionary-add-input").fetchSemanticsNodes().isEmpty()
+                }
+                waitForCount("Résultats : 2 sur 3")
+                composeRule.onNodeWithTag("dictionary-status").assertTextContains("Mot ajouté.")
+                assertEquals((initial + added).sorted(), preferences.words())
+
+                openEdit(original)
+                submit(replacement)
+                composeRule.waitUntil(30_000) {
+                    composeRule.onAllNodesWithTag("dictionary-edit-input").fetchSemanticsNodes().isEmpty()
+                }
+                waitForCount("Résultats : 1 sur 3")
+                composeRule.onNodeWithTag("dictionary-status").assertTextContains("Mot modifié.")
+                assertEquals(listOf(added, other, replacement).sorted(), preferences.words())
+
+                scrollTo("dictionary-remove-$added")
+                composeRule.onNodeWithTag("dictionary-remove-$added").performClick()
+                waitForCount("Résultats : 0 sur 2")
+                composeRule.onNodeWithTag("dictionary-status").assertTextContains("Mot supprimé.")
+                composeRule.onNodeWithTag("dictionary-no-results").assertExists()
+                composeRule.onNodeWithTag("dictionary-search").assertTextContains("ALPHA")
+                val updated = listOf(other, replacement).sorted()
+                assertEquals(updated, preferences.words())
+
+                scenario.recreate()
+                waitForCount("Résultats : 0 sur 2")
+                composeRule.onNodeWithContentDescription("Effacer la recherche").performClick()
+                waitForWordCount()
+                assertEquals(updated, preferences.words())
+            }
+        } finally {
+            preferences.reset()
+        }
+    }
+
+    @Test
+    fun emptyDictionaryRemainsDistinctFromNoMatches() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val preferences = GrammalectePersonalDictionaryPreferences(context)
+        preferences.reset()
+        try {
+            ActivityScenario.launch(PersonalDictionaryActivity::class.java).use {
+                waitForCount("Aucun mot enregistré.")
+                search("absent")
+                waitForCount("Résultats : 0 sur 0")
+                composeRule.onNodeWithTag("dictionary-empty").assertExists()
+                composeRule.onNodeWithTag("dictionary-no-results").assertDoesNotExist()
+                openAdd()
+                submitAdd("synthétiquement")
+                composeRule.waitUntil(30_000) {
+                    composeRule.onAllNodesWithTag("dictionary-add-input").fetchSemanticsNodes().isEmpty()
+                }
+                waitForCount("Résultats : 0 sur 1")
+                composeRule.onNodeWithTag("dictionary-no-results").assertExists()
+                composeRule.onNodeWithTag("dictionary-search").assertTextContains("absent")
+                assertEquals(listOf("synthétiquement"), preferences.words())
+            }
+        } finally {
+            preferences.reset()
+        }
+    }
+
+    private fun search(query: String) {
+        composeRule.onNodeWithTag("dictionary-search").performTextReplacement(query)
+    }
+
+    private fun waitForCount(count: String) {
+        composeRule.waitUntil(30_000) {
+            composeRule.onAllNodesWithText(count).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    private fun scrollTo(tag: String) {
+        composeRule.onNodeWithTag("personal-dictionary").performScrollToNode(hasTestTag(tag))
+        composeRule.onNodeWithTag(tag).assertExists()
+    }
+
+    private fun openAdd() {
+        composeRule.onNodeWithTag("dictionary-add").performClick()
+    }
+
+    private fun submitAdd(word: String) {
+        composeRule.onNodeWithTag("dictionary-add-input").performTextReplacement(word)
+        composeRule.onNodeWithText("Ajouter").performClick()
+    }
+
+    private fun assertAddError(message: String) {
+        composeRule
+            .onNodeWithTag("dictionary-add-error")
+            .assertTextContains(message)
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
     }
 
     private fun waitForWordCount() {
