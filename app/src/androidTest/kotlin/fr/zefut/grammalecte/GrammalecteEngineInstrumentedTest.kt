@@ -9,6 +9,7 @@ import fr.grammalecteandroid.engine.GrammalecteDictionaryPreferences
 import fr.grammalecteandroid.engine.GrammalectePersonalDictionaryPreferences
 import fr.grammalecteandroid.engine.GrammalecteQuickJsEngine
 import fr.grammalecteandroid.engine.GrammalecteRulePreferences
+import fr.grammalecteandroid.engine.PersonalDictionaryEditResult
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -275,6 +276,56 @@ class GrammalecteEngineInstrumentedTest {
         } finally {
             preferences.reset()
             engine.close()
+        }
+    }
+
+    @Test
+    fun replacingPersonalDictionaryWordPreservesEntriesAndRefreshesOtherEngines() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val preferences = GrammalectePersonalDictionaryPreferences(context)
+        val original = "grammalecteandroidique"
+        val replacement = "grammalecteandroidissime"
+        val other = "grammalectepersonnelique"
+        preferences.replace(listOf(original, other))
+        val editor = GrammalecteQuickJsEngine(context)
+        val reader = GrammalecteQuickJsEngine(context)
+
+        try {
+            val initial = listOf(original, other).sorted()
+            assertEquals(initial, editor.personalDictionaryWords())
+            assertEquals(initial, reader.personalDictionaryWords())
+
+            assertEquals(PersonalDictionaryEditResult.DUPLICATE, editor.replacePersonalDictionaryWord(original, other))
+            assertEquals(PersonalDictionaryEditResult.UNCHANGED, editor.replacePersonalDictionaryWord(original, original))
+            assertEquals(PersonalDictionaryEditResult.MISSING, editor.replacePersonalDictionaryWord("absent", replacement))
+            assertTrue(runCatching { editor.replacePersonalDictionaryWord(original, "deux mots") }.isFailure)
+            // JavaScript rejects an embedded BOM as whitespace even though Kotlin does not.
+            assertTrue(runCatching { editor.replacePersonalDictionaryWord(original, "mot\uFEFFinvalide") }.isFailure)
+            assertEquals(initial, preferences.words())
+            assertEquals(initial, editor.personalDictionaryWords())
+            assertTrue(editor.checkWord(original, "fr-FR", 5).valid)
+
+            assertEquals(
+                PersonalDictionaryEditResult.REPLACED,
+                editor.replacePersonalDictionaryWord(original, replacement),
+            )
+            val updated = listOf(replacement, other).sorted()
+            assertEquals(updated, editor.personalDictionaryWords())
+            assertEquals(updated, preferences.words())
+            assertEquals(updated, reader.personalDictionaryWords())
+            assertTrue(reader.checkWord(replacement, "fr-FR", 5).valid)
+            assertFalse(reader.checkWord(original, "fr-FR", 5).valid)
+
+            val reopened = GrammalecteQuickJsEngine(context)
+            try {
+                assertEquals(updated, reopened.personalDictionaryWords())
+            } finally {
+                reopened.close()
+            }
+        } finally {
+            reader.close()
+            editor.close()
+            preferences.reset()
         }
     }
 

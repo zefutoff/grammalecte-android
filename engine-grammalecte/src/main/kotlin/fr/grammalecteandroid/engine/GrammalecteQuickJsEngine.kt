@@ -20,6 +20,13 @@ internal data class GrammalecteRuntimeMemorySnapshot(
     val stringCount: Long,
 )
 
+enum class PersonalDictionaryEditResult {
+    REPLACED,
+    UNCHANGED,
+    DUPLICATE,
+    MISSING,
+}
+
 class GrammalecteQuickJsEngine internal constructor(
     private val assetLoader: AssetTextLoader,
     private val rulePreferences: GrammalecteRulePreferences? = null,
@@ -172,6 +179,45 @@ class GrammalecteQuickJsEngine internal constructor(
                 updated
 
             return true
+        }
+    }
+
+    fun replacePersonalDictionaryWord(
+        original: String,
+        replacement: String,
+    ): PersonalDictionaryEditResult {
+        val normalizedOriginal = original.trim()
+        val normalizedReplacement = normalizePersonalDictionaryWords(listOf(replacement)).single()
+
+        synchronized(lock) {
+            synchronizeStoredPersonalDictionary()
+            val current = appliedPersonalDictionaryWords.orEmpty()
+            if (normalizedOriginal !in current) return PersonalDictionaryEditResult.MISSING
+            if (normalizedOriginal == normalizedReplacement) return PersonalDictionaryEditResult.UNCHANGED
+            if (normalizedReplacement in current) return PersonalDictionaryEditResult.DUPLICATE
+
+            val updated =
+                normalizePersonalDictionaryWords(
+                    current.map { word -> if (word == normalizedOriginal) normalizedReplacement else word },
+                )
+
+            // Validate and install the complete replacement before changing persistent storage.
+            // If the runtime rejects it, retain the original stored dictionary.
+            try {
+                applyPersonalDictionaryWords(updated)
+            } catch (error: Throwable) {
+                runCatching { applyPersonalDictionaryWords(current) }
+                    .exceptionOrNull()
+                    ?.let {
+                        appliedPersonalDictionaryWords = null
+                        error.addSuppressed(it)
+                    }
+                throw error
+            }
+
+            personalDictionaryPreferences?.replace(updated)
+            appliedPersonalDictionaryWords = updated
+            return PersonalDictionaryEditResult.REPLACED
         }
     }
 
