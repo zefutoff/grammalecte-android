@@ -82,6 +82,7 @@ Exit criterion: correction remains usable in common editable applications even w
 - [x] Grammalecte rule-category settings
 - [x] Dictionary choice: all variants / classic / 1990 reform
 - [x] Personal dictionary
+- [x] Edit existing personal dictionary entries ([#120](https://github.com/zefutoff/grammalecte-android/issues/120))
 - [x] Reset-to-default controls
 - [x] Import/export of non-sensitive preferences
 - [x] Clear status screen for native spell-checker and IME activation
@@ -96,14 +97,14 @@ Exit criterion: correction remains usable in common editable applications even w
 - [x] Add compatibility documentation
 - [x] Add performance regression tests
 - [x] Add memory/runtime stress tests
+- [x] Guided three-step onboarding and compact IME actions (#88, #91)
+- [x] Complete Material 3 modernization of active application screens (#89)
+- [x] Detect selected keyboards declaring system spellchecker suppression on Android 12+ (#126)
 
-## Pre-release hardening backlog (October 2026 audit)
+## Historical hardening backlog (October 2026 audit)
 
-The following tasks remain open despite the completion of the
-initial feature and product-polish milestones.
-
-Work through them in the order below, with local regression tests
-before any production-code changes.
+The initial hardening tasks below are complete. Compatibility tracking
+remains separate from production-code changes.
 
 ### A — IME correction safety
 
@@ -125,8 +126,9 @@ before any production-code changes.
 
 ### Parallel compatibility investigations
 
-- [ ] Investigate native spell-checking on GrapheneOS Android 17 (issue #34).
-- [ ] Track Samsung Messages PROCESS_TEXT replacement incompatibility (issue #50).
+- [x] Investigate native spell-checking on GrapheneOS Android 17 (#34): the reporter confirmed FUTO Keyboard suppression and restoration with AOSP; #34 is closed. Upstream [FUTO #1334](https://github.com/futo-org/android-keyboard/issues/1334) remains a compatibility follow-up, not a Grammalecte fix.
+- [x] Complete Samsung Messages differential investigation (#50): the independent debug provider reproduced the host-specific insertion; IME replacement works in the tested configuration.
+- [ ] Track Samsung Messages compatibility for new evidence or an upstream host fix ([#50](https://github.com/zefutoff/grammalecte-android/issues/50)); no speculative production workaround.
 
 These investigations must distinguish observed device behavior
 from assumptions about Android or vendor implementations.
@@ -139,4 +141,19 @@ from assumptions about Android or vendor implementations.
 - [x] F-Droid metadata and reproducibility checks
 - [x] Review Android package namespace before stable release
 - [x] Final third-party license review
-- [x] First stable release
+- [x] First stable release (GitHub v1.0.0)
+- [ ] Obtain F-Droid catalog inclusion; the last recorded upstream MR !54224 is closed, not merged ([#85](https://github.com/zefutoff/grammalecte-android/issues/85)). Revisit in January 2027; verify closure feedback and choose the submission path before changing the recipe. See [F-Droid status](docs/fdroid.md).
+
+## Phase 6 — Post-v1.0.0 maintenance and next release
+
+Current priorities (2026-12-01; see [PROJECT_STATE.md](PROJECT_STATE.md)):
+
+- [ ] Searchable personal dictionary with dedicated add action ([#136](https://github.com/zefutoff/grammalecte-android/issues/136)): implement in its own PR, automated checks and physical DEV acceptance with a populated dictionary.
+- [ ] Broaden physical-device coverage across supported Android versions and host apps as devices become available.
+- [ ] Review dependency updates independently through Dependabot; preserve strict checksum verification, offline operation and APK permission checks.
+- [ ] Review the F-Droid submission in January 2027 as tracked by #85.
+- [ ] Prepare the next release only after scope and acceptance are agreed: choose a new versionName/versionCode, update release notes and Fastlane metadata, validate signed upgrade and reproducibility/SBOM, and publish from an immutable tag. Never replace the published v1.0.0 APK with modified code.
+
+Samsung Messages #50 remains an understood limitation, not a release fix.
+A code merge, physical DEV acceptance, signed publication and F-Droid
+inclusion are independent milestones.
