@@ -1,12 +1,21 @@
 # Grammalecte Android - Project State
 
-> **Latest verified checkpoint:** 2026-11-30 (Europe/Paris).
+> **Latest verified checkpoint:** 2026-12-01 (Europe/Paris).
 > **Repository:** https://github.com/zefutoff/grammalecte-android
-> **Reference `main` commit:** `b7fcf649ce4958a66be3d7c0b721627c6bb30709` (PR #130 squash merge, 2026-11-30).
-> **Historical context:** Earlier 2026-11-27 (keyboard compatibility), 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
+> **Reference `main` commit:** `a876f2a34e0f936989e7c2e2460a525e15b08c8f` (PR #134 squash merge, 2026-12-01).
+> **Historical context:** Earlier 2026-11-30, 2026-11-27 (keyboard compatibility), 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
 > **Change policy:** Verify live GitHub state before operations; this documentation records evidence, not approval to merge, close issues, release builds or change CI.
 
-## Current operational checkpoint — 2026-11-30 (dependency update #130)
+## Current operational checkpoint — 2026-12-01 (personal dictionary editing #120)
+
+- [PR #134](https://github.com/zefutoff/grammalecte-android/pull/134) **squash-merged** at [`a876f2a3`](https://github.com/zefutoff/grammalecte-android/commit/a876f2a34e0f936989e7c2e2460a525e15b08c8f) after explicit maintainer authorization. The personal dictionary now offers per-word editing in a prefilled Material 3 dialog with save/cancel, shared input validation, accessible duplicate feedback and a single offline engine replacement. Rejected replacements retain the original stored dictionary; no new dependencies or permissions. The changelog was updated.
+- Tested head `28f6235d5db629e94b2a9245661847fb985aa8b8` passed [CI](https://github.com/zefutoff/grammalecte-android/actions/runs/46522844262), [CodeQL](https://github.com/zefutoff/grammalecte-android/actions/runs/46522844301), [instrumentation API 26/35/37.0](https://github.com/zefutoff/grammalecte-android/actions/runs/46522844323) and [vendored engine smoke](https://github.com/zefutoff/grammalecte-android/actions/runs/46522844192). Each emulator's connected-test step succeeded.
+- [Physical DEV acceptance](https://github.com/zefutoff/grammalecte-android/pull/134#issuecomment-7324498068) was confirmed by the maintainer on 2026-12-01: editing, duplicate conflicts, invalid inputs, cancellation, restart persistence, light/dark themes, enlarged fonts and existing add/remove operations. Device OS build was not recorded and device results were not independently reproduced. [Issue #120](https://github.com/zefutoff/grammalecte-android/issues/120) was closed as completed after merge, with acceptance evidence recorded in the issue.
+- Post-merge [CI](https://github.com/zefutoff/grammalecte-android/actions/runs/46736538047) and [CodeQL](https://github.com/zefutoff/grammalecte-android/actions/runs/46736538123) on `a876f2a3` were in progress when checked. Verify their final conclusions; pre-merge success is not post-merge evidence.
+- The previous dependency checkpoint was followed by documentation-only PR #133, merged at `d3665cf2`; its [CI](https://github.com/zefutoff/grammalecte-android/actions/runs/46519184304) and [CodeQL](https://github.com/zefutoff/grammalecte-android/actions/runs/46519184335) passed. This is the base used for #134.
+- Remaining tracked issues: [#50](https://github.com/zefutoff/grammalecte-android/issues/50) (Samsung Messages host limitation) and [#85](https://github.com/zefutoff/grammalecte-android/issues/85) (F-Droid submission; January revisit planned). The prior #120 deferred status is superseded. No open code PR was observed after #134 merge. No signed release or publication is implied; retain independent release versioning, reproducibility, signing and distribution gates.
+
+## Historical operational checkpoint — 2026-11-30 (dependency update #130)
 
 - [PR #130](https://github.com/zefutoff/grammalecte-android/pull/130) **squash-merged** at [`b7fcf649`](https://github.com/zefutoff/grammalecte-android/commit/b7fcf649ce4958a66be3d7c0b721627c6bb30709) with explicit maintainer authorization. AGP `9.5.2` → `9.5.3`, Compose BOM `2026.09.00` → `2026.11.01` (Compose 1.13), and `compileSdk` 37.0 → 37.1 in all three Android modules. `minSdk` 26, `targetSdk` 36, Gradle 9.6.1 and package identities remain unchanged. The release toolchain documentation was updated.
 - Initial builds were blocked by missing verification metadata and the new Compose minimum compile SDK; a Kotlin DSL formatting failure was corrected. Added 277 SHA-256 entries from Gradle runner output, with no removal or weakening of existing verification metadata. Generated file blob IDs were matched; independent upstream checksum verification was not performed. The temporary diagnostic workflow was removed and the original CI workflow restored.
