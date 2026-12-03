@@ -1,0 +1,1 @@
+Interface modernisée, configuration guidée et clavier de correction plus compact. Recherche et modification des mots du dictionnaire personnel. Avertissement si le clavier désactive le correcteur natif. Amélioration du contraste en thème sombre. Fonctionnement toujours hors ligne. Version candidate.

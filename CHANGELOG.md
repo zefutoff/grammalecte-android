@@ -6,7 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-Changes merged after the published v1.0.0 tag; not yet released.
+## [1.1.0-rc1]
+
+Release candidate under validation; not published.
 
 ### Added
 

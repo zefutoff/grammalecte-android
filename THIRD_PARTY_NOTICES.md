@@ -131,12 +131,9 @@ License text:
 - Project: AndroidX / Jetpack Compose / Material 3
 - Upstream: https://android.googlesource.com/platform/frameworks/support/
 - Maven groups: `androidx.*`
-- Compose BOM: `androidx.compose:compose-bom:2026.09.00`
-- Compose UI, runtime, foundation and animation: 1.12.1
-- Material 3: 1.4.0
-- Material Icons Extended: 1.7.8
+- Compose BOM: `androidx.compose:compose-bom:2026.11.01`
 - Activity Compose: 1.13.0
-- Lifecycle Compose: 2.9.4
+- Exact resolved Compose, Material and Lifecycle versions: see the generated release runtime SBOM. The candidate inventory and notices must be reviewed before publication.
 - License: Apache-2.0
 - Purpose: Android UI components, theming, navigation support,
   lifecycle handling, accessibility and supporting Android libraries
