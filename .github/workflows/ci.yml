@@ -15,7 +15,7 @@ concurrency:
 jobs:
   quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
 
     steps:
       - name: Checkout
@@ -55,6 +55,18 @@ jobs:
 
       - name: Build unsigned release APK
         run: make unsigned-release
+
+      - name: Verify unsigned release reproducibility
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'release/')
+        run: make release-reproducibility
+
+      - name: Upload candidate runtime SBOM
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'release/')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: candidate-runtime-sbom
+          path: build/reports/sbom/grammalecte-android.cdx.json
+          if-no-files-found: error
 
       - name: Upload debug APK
         if: always()

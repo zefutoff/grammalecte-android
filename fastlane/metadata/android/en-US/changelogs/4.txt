@@ -1,0 +1,1 @@
+Modernized interface, guided setup and more compact correction keyboard. Search and edit personal dictionary words. Warning when the selected keyboard disables native spell checking. Improved dark-theme contrast. Still fully offline. Release candidate.
