@@ -1,12 +1,20 @@
 # Grammalecte Android - Project State
 
-> **Latest verified checkpoint:** 2026-12-01 (Europe/Paris).
+> **Latest verified checkpoint:** 2026-12-03 (Europe/Paris).
 > **Repository:** https://github.com/zefutoff/grammalecte-android
-> **Reference `main` commit:** `389389b1d086534a96d9f16b791ce77d8bc34138` (PR #139 squash merge, 2026-12-01).
-> **Historical context:** Earlier 2026-11-30, 2026-11-27 (keyboard compatibility), 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
+> **Reference `main` commit:** `678d5f23e2b092d4eb8ac5f25650572a3d475325` (PR #142 squash merge, 2026-12-03).
+> **Historical context:** Earlier 2026-12-01, 2026-11-30, 2026-11-27 (keyboard compatibility), 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
 > **Change policy:** Verify live GitHub state before operations; this documentation records evidence, not approval to merge, close issues, release builds or change CI.
 
-## Current operational checkpoint — 2026-12-01 (personal dictionary search #136)
+## Current operational checkpoint — 2026-12-03 (signed 1.1.0-rc1)
+
+- [#142](https://github.com/zefutoff/grammalecte-android/pull/142) squash-merged with maintainer authorization at `678d5f23e2b092d4eb8ac5f25650572a3d475325`; main versionName 1.1.0-rc1/versionCode 4. Prior #140 documentation-only merge `d4f19d5b` and #139 post-merge CI/CodeQL succeeded.
+- Candidate PR checks all passed, including 211 executed instrumentation tests and byte-identical unsigned builds. Post-merge [CI](https://github.com/zefutoff/grammalecte-android/actions/runs/47203681150) and [CodeQL](https://github.com/zefutoff/grammalecte-android/actions/runs/47203681030) succeeded.
+- Protected [Signed release](https://github.com/zefutoff/grammalecte-android/actions/runs/47205142048) passed on the merge SHA; certificate fingerprint, v2/v3 signing, offline APK permissions and F-Droid-style reconstruction verified. Downloaded artifact hashes and binary manifest checked. APK SHA-256 `0a9d33ab3afe35da8c92679824ef717d75a0bb1ac1dde7fda810f17aa2a8e083`. Artifact expires 2026-12-17. Full evidence: [RC1 acceptance](docs/releases/v1.1.0-rc1-acceptance.md).
+- [#141](https://github.com/zefutoff/grammalecte-android/issues/141) remains open: signed upgrade from public v1.0.0 on API 26 emulator and physical device, offline correction and data preservation not yet tested. SBOM gaps and exhaustive provenance/NOTICE review remain stable release gates.
+- Open issues #50 and #85 remain separate. No published tag or release created; v1.0.0 remains immutable. No F-Droid resubmission or monitoring restart authorized.
+
+## Historical operational checkpoint — 2026-12-01 (personal dictionary search #136)
 
 - [PR #139](https://github.com/zefutoff/grammalecte-android/pull/139) **squash-merged** at [`389389b1`](https://github.com/zefutoff/grammalecte-android/commit/389389b1d086534a96d9f16b791ce77d8bc34138) with explicit maintainer authorization. The personal dictionary now offers persistent local case-insensitive substring search, clear action, result counts, distinct empty/no-match states and a dedicated Material 3 (+) add dialog. Query preservation, existing validation, filtered edit/remove and offline persistence are retained. No engine, dependency or permission changes; unreleased changelog updated.
 - Tested PR head `c25b51ca9702f1ed22cc4676ee29c2a0e7b8a110`: [CI](https://github.com/zefutoff/grammalecte-android/actions/runs/46752425471), [CodeQL](https://github.com/zefutoff/grammalecte-android/actions/runs/46752425440) and [instrumentation](https://github.com/zefutoff/grammalecte-android/actions/runs/46752425455) passed. API 26: 61 app + 8 spellchecker; API 35: 63 + 8; API 37.0: 63 + 8. Total 211 executed tests with no failures, errors or skips; both Debug and unsigned Release APKs passed the no-INTERNET check. A legacy accessibility test was corrected to check the separate count and feedback live regions; the initial API 26 dependency-resolution failure on the corrected head passed on retry without source or dependency changes.
