@@ -13,7 +13,10 @@ check:
 		tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT; \
 		base=https://repo.maven.apache.org/maven2/io/github/dokar3; \
 		for coord in quickjs-kt quickjs-kt-android quickjs-kt-jvm; do \
-			for ext in module pom $(case "$coord" in quickjs-kt-android) echo aar;; quickjs-kt-jvm) echo jar;; esac); do \
+			exts='module pom'; \
+			if [ "$coord" = quickjs-kt-android ]; then exts="$exts aar"; fi; \
+			if [ "$coord" = quickjs-kt-jvm ]; then exts="$exts jar"; fi; \
+			for ext in $exts; do \
 				name="$coord-1.1.0.$ext"; url="$base/$coord/1.1.0/$name"; \
 				curl --fail --silent --show-error --retry 3 --proto '=https' "$url" -o "$tmp/$name"; \
 				hash=$(sha256sum "$tmp/$name" | cut -d ' ' -f 1); \
