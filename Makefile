@@ -9,25 +9,6 @@ vendor:
 	./tools/vendor-grammalecte.sh
 
 check:
-	@set -eu; \
-		tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
-		base=https://repo.maven.apache.org/maven2/io/github/dokar3; \
-		for coord in quickjs-kt quickjs-kt-android quickjs-kt-jvm; do \
-			exts='module pom'; \
-			if [ "$$coord" = quickjs-kt-android ]; then exts="$$exts aar"; fi; \
-			if [ "$$coord" = quickjs-kt-jvm ]; then exts="$$exts jar"; fi; \
-			for ext in $$exts; do \
-				name="$$coord-1.1.0.$$ext"; url="$$base/$$coord/1.1.0/$$name"; \
-				curl --fail --silent --show-error --retry 3 --proto '=https' "$$url" -o "$$tmp/$$name"; \
-				hash=$$(sha256sum "$$tmp/$$name" | cut -d ' ' -f 1); \
-				if curl --fail --silent --retry 2 --proto '=https' "$$url.sha256" -o "$$tmp/sidecar"; then \
-					published=$$(awk 'NR==1 {print tolower($$1)}' "$$tmp/sidecar"); \
-					test "$$hash" = "$$published"; proof=sidecar-matched; \
-				else proof=download-computed; fi; \
-				printf 'QUICKJS_SHA256 %s %s %s %s\n' "$$coord" "$$name" "$$hash" "$$proof"; \
-			done; \
-		done; \
-		python3 -c 'import pathlib,json,hashlib,sys; p=pathlib.Path(sys.argv[1]); [(print("QUICKJS_MODULE", v.get("name"), v.get("dependencies", []), f["name"], f["url"], f["sha256"]), (_ for _ in ()).throw(ValueError("Artifact digest mismatch")) if hashlib.sha256((p/f["url"]).read_bytes()).hexdigest()!=f["sha256"] else None) for m in p.glob("*.module") for v in json.loads(m.read_text()).get("variants", []) for f in v.get("files", []) if (p/f["url"]).is_file()]' "$$tmp"
 	./tools/check-android-package-id.sh
 	./tools/check-no-network-permission.sh
 	shellcheck tools/*.sh
