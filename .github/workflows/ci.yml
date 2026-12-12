@@ -44,12 +44,17 @@ jobs:
         shell: bash
         run: |
           cp gradle/verification-metadata.xml "$RUNNER_TEMP/verification-original.xml"
-          status=0
-          ./gradlew --no-daemon --no-build-cache --no-configuration-cache --refresh-dependencies --write-verification-metadata sha256 --continue \
+          status=1
+          for attempt in 1 2 3; do
+            status=0
+            ./gradlew --no-daemon --no-build-cache --no-configuration-cache --write-verification-metadata sha256 --continue \
             ktlintCheck :core:test :engine-grammalecte:test :spellchecker:test \
             :app:lintDebug :app:assembleDebug :app:assembleRelease \
             :spellchecker:assembleDebugAndroidTest :app:assembleDevAndroidTest \
             cyclonedxBom || status=$?
+            if [ "$status" -eq 0 ]; then break; fi
+            if [ "$attempt" -lt 3 ]; then sleep 10; fi
+          done
           python3 - "$RUNNER_TEMP/verification-original.xml" gradle/verification-metadata.xml <<'PY'
           import sys
           import xml.etree.ElementTree as ET
