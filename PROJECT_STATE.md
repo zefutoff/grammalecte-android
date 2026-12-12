@@ -2,11 +2,19 @@
 
 > **Latest verified checkpoint:** 2026-12-12 (Europe/Paris).
 > **Repository:** https://github.com/zefutoff/grammalecte-android
-> **Reference `main` commit:** `fbc09bb06d77c2c1fbeb1b613f2eea98ddab0d06` (PR #144 squash merge, 2026-12-09; signed RC1 source remains #142).
+> **Reference `main` commit:** `643a8e13236fc4c6a4a35773deeb9d93c1fc4869` (PR #148 squash merge; unsigned RC2, 2026-12-12).
 > **Historical context:** Earlier 2026-12-03, 2026-12-01, 2026-11-30, 2026-11-27 (keyboard compatibility), 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
 > **Change policy:** Verify live GitHub state before operations; this documentation records evidence, not approval to merge, close issues, release builds or change CI.
 
-## Current operational checkpoint — 2026-12-12 (RC1 signed upgrade and physical acceptance)
+## Current operational checkpoint — 2026-12-12 (RC2 merged, signing pending)
+
+- [#148](https://github.com/zefutoff/grammalecte-android/pull/148) squash-merged with maintainer authorization at `643a8e13236fc4c6a4a35773deeb9d93c1fc4869`. Main versionName 1.1.0-rc2 / versionCode 5; production package and signer unchanged. QuickJS-KT 1.1.0, Grammalecte 2.3.0, minSdk 26. The accepted signed RC1 remains immutable.
+- PR head `7f08923ac827e9dc4ba54f4fddfe2463dadbce92`: CI, CodeQL and all 211 instrumentation tests passed without failures/errors/skips; API 35/37 initial repository failures cleared on rerun. Two independent unsigned builds of the tested PR checkout were byte-identical (SHA-256 `64fc8bbfe47955e95c70dea30f273b089dc7b2b16d22d7a2f8f317ed1797f39f`); debug and unsigned release APK permission checks passed. Reviewed SBOM contains 114 components with versioned project modules, pinned QuickJS/c-vector revisions and no missing license entries or dangling refs. See [RC2 notes and acceptance](docs/releases/v1.1.0-rc2.md).
+- Post-merge checks: [CI 49037059907](https://github.com/zefutoff/grammalecte-android/actions/runs/49037059907) (in_progress at checkpoint), [CodeQL 49037059870](https://github.com/zefutoff/grammalecte-android/actions/runs/49037059870) (in_progress at checkpoint). Run the protected Signed release workflow on the exact RC2 main commit after green checks; do not merge unrelated dependency changes or this documentation checkpoint before building the signed candidate.
+- #141 remains open: verify signed artifact, signed RC1-to-RC2 upgrades on API 26 and physical device, fresh signed install, final distribution notices and dependency provenance, and stable versionCode 6 or higher with its own acceptance. #50 and #85 remain separate. No tag/publication or F-Droid resubmission authorized.
+- #143 merged at `e0de942b14fa8b4af61c2c64fd7064c4fc9fe9ca` with RC1 acceptance evidence. Dependabot #145/#146/#147 remain open and excluded from RC2. #145/#147 prior checks green; #146 corrected at `6a6247087e14ec97580ba042e048c83b334ecc01`, final strict CI pending at prior observation. Recheck live PR state before acting.
+
+## Historical operational checkpoint — 2026-12-12 (RC1 signed upgrade and physical acceptance)
 
 - Maintainer confirmed all 13 API 26 signed migration checks from published v1.0.0 to 1.1.0-rc1 on 2026-12-12: in-place installation, retained dictionary/rules/preferences/activation, dictionary search and CRUD, spelling/grammar, selected-text and IME correction, offline operation and persistence after reboot. These are reported results, not independently observed device logs. See [RC1 acceptance](docs/releases/v1.1.0-rc1-acceptance.md).
 - Signed RC1 remains source `678d5f23e2b092d4eb8ac5f25650572a3d475325`, workflow 47205142048, APK SHA-256 `0a9d33ab3afe35da8c92679824ef717d75a0bb1ac1dde7fda810f17aa2a8e083`. Physical signed upgrade and smoke now accepted (16/16 checklist items) on Samsung Galaxy S21 Ultra SM-G998B, including data retention, correction paths, offline operation, themes, enlarged fonts, navigation/accessibility and restart. Exact OS build and individual device logs were not supplied. Fresh signed install remains unverified; carry forward to the next candidate.
