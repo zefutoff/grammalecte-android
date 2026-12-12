@@ -1,0 +1,23 @@
+{
+    "version": "1.1.0",
+    "repository": "https://github.com/dokar3/quickjs-kt",
+    "commit": "7f9b064228a290012309b66bfca10698189ebce6",
+    "nativeComponents": [
+        {
+            "group": "bellard",
+            "name": "quickjs",
+            "version": "2026-06-04",
+            "commit": "25197744030a9659b5a6e6f861ae78981b5fce07",
+            "repository": "https://github.com/bellard/quickjs",
+            "license": "MIT"
+        },
+        {
+            "group": "eteran",
+            "name": "c-vector",
+            "version": "774773d4cb1e66dd736e90e7f482d4f22af464c6",
+            "commit": "774773d4cb1e66dd736e90e7f482d4f22af464c6",
+            "repository": "https://github.com/eteran/c-vector",
+            "license": "MIT"
+        }
+    ]
+}
