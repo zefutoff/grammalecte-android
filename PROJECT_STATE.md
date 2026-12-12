@@ -1,18 +1,18 @@
 # Grammalecte Android - Project State
 
-> **Latest verified checkpoint:** 2026-12-12 (Europe/Paris).
+> **Latest verified checkpoint:** 2026-12-13 (Europe/Paris).
 > **Repository:** https://github.com/zefutoff/grammalecte-android
-> **Reference `main` commit:** `643a8e13236fc4c6a4a35773deeb9d93c1fc4869` (PR #148 squash merge; unsigned RC2, 2026-12-12).
+> **Reference `main` commit:** `643a8e13236fc4c6a4a35773deeb9d93c1fc4869` (PR #148 squash merge; source of signed RC2).
 > **Historical context:** Earlier 2026-12-03, 2026-12-01, 2026-11-30, 2026-11-27 (keyboard compatibility), 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
 > **Change policy:** Verify live GitHub state before operations; this documentation records evidence, not approval to merge, close issues, release builds or change CI.
 
-## Current operational checkpoint — 2026-12-12 (RC2 merged, signing pending)
+## Current operational checkpoint — 2026-12-13 (RC2 signed, device acceptance pending)
 
 - [#148](https://github.com/zefutoff/grammalecte-android/pull/148) squash-merged with maintainer authorization at `643a8e13236fc4c6a4a35773deeb9d93c1fc4869`. Main versionName 1.1.0-rc2 / versionCode 5; production package and signer unchanged. QuickJS-KT 1.1.0, Grammalecte 2.3.0, minSdk 26. The accepted signed RC1 remains immutable.
 - PR head `7f08923ac827e9dc4ba54f4fddfe2463dadbce92`: CI, CodeQL and all 211 instrumentation tests passed without failures/errors/skips; API 35/37 initial repository failures cleared on rerun. Two independent unsigned builds of the tested PR checkout were byte-identical (SHA-256 `64fc8bbfe47955e95c70dea30f273b089dc7b2b16d22d7a2f8f317ed1797f39f`); debug and unsigned release APK permission checks passed. Reviewed SBOM contains 114 components with versioned project modules, pinned QuickJS/c-vector revisions and no missing license entries or dangling refs. See [RC2 notes and acceptance](docs/releases/v1.1.0-rc2.md).
-- Post-merge checks: [CI 49037059907](https://github.com/zefutoff/grammalecte-android/actions/runs/49037059907) (in_progress at checkpoint), [CodeQL 49037059870](https://github.com/zefutoff/grammalecte-android/actions/runs/49037059870) (in_progress at checkpoint). Run the protected Signed release workflow on the exact RC2 main commit after green checks; do not merge unrelated dependency changes or this documentation checkpoint before building the signed candidate.
-- #141 remains open: verify signed artifact, signed RC1-to-RC2 upgrades on API 26 and physical device, fresh signed install, final distribution notices and dependency provenance, and stable versionCode 6 or higher with its own acceptance. #50 and #85 remain separate. No tag/publication or F-Droid resubmission authorized.
-- #143 merged at `e0de942b14fa8b4af61c2c64fd7064c4fc9fe9ca` with RC1 acceptance evidence. Dependabot #145/#146/#147 remain open and excluded from RC2. #145/#147 prior checks green; #146 corrected at `6a6247087e14ec97580ba042e048c83b334ecc01`, final strict CI pending at prior observation. Recheck live PR state before acting.
+- Post-merge [CI 49037059907](https://github.com/zefutoff/grammalecte-android/actions/runs/49037059907) and [CodeQL 49037059870](https://github.com/zefutoff/grammalecte-android/actions/runs/49037059870) passed. [Signed release 49038234821](https://github.com/zefutoff/grammalecte-android/actions/runs/49038234821) passed on the exact RC2 commit. Independently checked downloaded archive, APK and SBOM hashes, archive integrity and manifest identity/no-INTERNET. APK SHA-256 `0583012f5ec0301197c507807feb2a4a55a7f0e59f582e710d60e603e08f9553`; signer unchanged per workflow. F-Droid reconstruction identical. SBOM 114 components, SHA-256 `817d4ce787c376d198e798211becf535dbd1d19d93da455882a4eec4aaf6752d`. Artifact 16644276980 expires 2026-12-26 23:11:26 UTC. See RC2 acceptance notes.
+- #141 remains open: signed RC1-to-RC2 upgrades on API 26 and physical device, fresh signed install, final distribution notices (native/Grammalecte license texts not separately identified inside the APK; verify accompanying distribution) and dependency provenance, and stable versionCode 6 or higher with its own acceptance. #50 and #85 remain separate. No tag/publication or F-Droid resubmission authorized.
+- #143 merged at `e0de942b14fa8b4af61c2c64fd7064c4fc9fe9ca` with RC1 acceptance evidence. Dependabot #145/#146/#147 remain open and excluded from RC2. #145/#147 prior checks green; #146 corrected at `6a6247087e14ec97580ba042e048c83b334ecc01` but CodeQL 2.27.6 explicitly does not support Kotlin 2.5.0. Maintainer agreed to defer #146; retain CodeQL. Recheck live PR state before acting.
 
 ## Historical operational checkpoint — 2026-12-12 (RC1 signed upgrade and physical acceptance)
 
