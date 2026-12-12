@@ -38,6 +38,55 @@ jobs:
         with:
           cache-provider: basic
 
+      # Temporary diagnostic for this dependency PR; remove before acceptance.
+      - name: Collect candidate verification metadata
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 147
+        shell: bash
+        run: |
+          cp gradle/verification-metadata.xml "$RUNNER_TEMP/verification-original.xml"
+          status=0
+          ./gradlew --no-daemon --no-build-cache --no-configuration-cache --refresh-dependencies --write-verification-metadata sha256 --continue \
+            ktlintCheck :core:test :engine-grammalecte:test :spellchecker:test \
+            :app:lintDebug :app:assembleDebug :app:assembleRelease \
+            :spellchecker:assembleDebugAndroidTest :app:assembleDevAndroidTest \
+            cyclonedxBom || status=$?
+          python3 - "$RUNNER_TEMP/verification-original.xml" gradle/verification-metadata.xml <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          ns = {"v": "https://schema.gradle.org/dependency-verification"}
+          def read(path):
+              root = ET.parse(path).getroot()
+              config = root.find("v:configuration", ns)
+              records = {}
+              for component in root.findall("v:components/v:component", ns):
+                  key = tuple(component.get(x) for x in ("group", "name", "version"))
+                  for artifact in component.findall("v:artifact", ns):
+                      records[(*key, artifact.get("name"))] = tuple(sorted(x.get("value") for x in artifact.findall("v:sha256", ns)))
+              return ET.tostring(config), records
+          old_cfg, old = read(sys.argv[1])
+          new_cfg, new = read(sys.argv[2])
+          if old_cfg != new_cfg or any(new.get(key) != value for key, value in old.items()):
+              raise SystemExit("Existing checksums/configuration changed; refuse automatic update")
+          added = sorted(set(new) - set(old))
+          for key in added:
+              if len(new[key]) != 1 or len(new[key][0]) != 64:
+                  raise SystemExit("Unexpected checksum record: " + repr(key))
+              print("VERIFY_ADD|" + "|".join((*key, new[key][0])))
+          print("VERIFY_ADDITIONS=" + str(len(added)))
+          PY
+          echo "VERIFY_GRADLE_STATUS=$status"
+          cp gradle/verification-metadata.xml "$RUNNER_TEMP/verification-candidate.xml"
+          cp "$RUNNER_TEMP/verification-original.xml" gradle/verification-metadata.xml
+          exit "$status"
+
+      - name: Upload candidate verification metadata
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.number == 147
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: candidate-verification-metadata
+          path: ${{ runner.temp }}/verification-candidate.xml
+          if-no-files-found: ignore
+
       - name: Run project checks
         run: make check
 
