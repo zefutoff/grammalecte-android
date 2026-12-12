@@ -23,7 +23,7 @@ runtime.
 It includes:
 
 - the Android application and internal Gradle modules;
-- QuickJS-KT and its Android runtime;
+- QuickJS-KT, its Android runtime and embedded native QuickJS and c-vector;
 - Kotlin runtime dependencies;
 - kotlinx.coroutines runtime dependencies;
 - transitive runtime components selected by Gradle;
@@ -66,6 +66,25 @@ The resulting dependency relationship explicitly records:
 
 The SBOM also records the upstream VCS reference, GPL-3.0 license metadata,
 vendored status and pinned upstream commit.
+
+## Release identity and embedded native components
+
+The enrichment reads the application versionName/versionCode from
+`app/build.gradle.kts`, assigns the shared release version and GPL-3.0-only
+license to the root and internal modules, and replaces the Gradle
+`unspecified` package identifiers with versioned generic package URLs.
+Dependency references are updated consistently.
+
+Reviewed QuickJS-KT and native submodule revisions are recorded in
+`third_party/quickjs-kt/UPSTREAM.json`. The catalog and the resolved
+QuickJS-KT artifacts must match the reviewed binding version.
+QuickJS and c-vector are represented as separate MIT-licensed components
+with pinned VCS references linked to quickjs-kt-android. These are source
+provenance records, not an independently reproduced upstream AAR build.
+
+The validator rejects missing or duplicate components, stale project versions,
+incorrect native revisions/licenses, missing graph edges and dangling references.
+Synthetic regression tests are included in `make check`.
 
 ## Resolved dependency normalization
 

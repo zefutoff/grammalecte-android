@@ -31,7 +31,7 @@ The expected artifact is:
 The initial validation produced identical unsigned APKs from two independent
 worktrees.
 
-The current source-tree release build configuration (after PR #108) uses:
+The current RC2 source-tree release build configuration uses:
 
 - Gradle 9.6.1;
 - Android Gradle Plugin 9.5.3;
@@ -41,7 +41,7 @@ The current source-tree release build configuration (after PR #108) uses:
 - targetSdk 36;
 - minSdk 26;
 - Compose BOM 2026.11.01;
-- QuickJS-KT 1.0.18;
+- QuickJS-KT 1.1.0 (native revisions recorded in `third_party/quickjs-kt/UPSTREAM.json`);
 - Grammalecte 2.3.0;
 - Grammalecte commit 47af2080202e647110e5199ebd5d4b51d2bd51db.
 

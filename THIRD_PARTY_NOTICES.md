@@ -31,10 +31,10 @@ Upstream Grammalecte license files are preserved under:
 
 - Project: quickjs-kt
 - Upstream: https://github.com/dokar3/quickjs-kt
-- Maven artifact: `io.github.dokar3:quickjs-kt:1.0.18`
-- Android artifact: `io.github.dokar3:quickjs-kt-android:1.0.18`
-- Version: 1.0.18
-- Upstream tag revision reviewed: `673a6df92081f53adfb45567d8f38de310ca097a`
+- Maven artifact: `io.github.dokar3:quickjs-kt:1.1.0`
+- Android artifact: `io.github.dokar3:quickjs-kt-android:1.1.0`
+- Version: 1.1.0
+- Upstream tag revision reviewed: `7f9b064228a290012309b66bfca10698189ebce6`
 - License: Apache-2.0
 - Purpose: Kotlin/Android binding used to execute the embedded Grammalecte JavaScript engine
 
@@ -48,8 +48,9 @@ QuickJS-KT embeds the QuickJS native engine.
 
 - Project: QuickJS
 - Upstream: https://github.com/bellard/quickjs
-- Commit used by QuickJS-KT 1.0.18:
-  `04be246001599f5995fa2f2d8c91a0f198d3f34c`
+- Commit used by QuickJS-KT 1.1.0:
+  `25197744030a9659b5a6e6f861ae78981b5fce07`
+- Upstream VERSION: 2026-06-04
 - License: MIT
 - Copyright: Fabrice Bellard and Charlie Gordon
 
@@ -63,7 +64,7 @@ QuickJS-KT uses c-vector in its JNI/native binding layer.
 
 - Project: c-vector
 - Upstream: https://github.com/eteran/c-vector
-- Commit used by QuickJS-KT 1.0.18:
+- Commit used by QuickJS-KT 1.1.0:
   `774773d4cb1e66dd736e90e7f482d4f22af464c6`
 - License: MIT
 - Copyright: Evan Teran
@@ -72,7 +73,7 @@ License text:
 
     third_party/licenses/c-vector/LICENSE
 
-The native QuickJS and c-vector submodule commits are unchanged between the upstream `v1.0.15` and `v1.0.18` tags. They were checked against both upstream Git trees.
+The upstream v1.1.0 Git tree and CMake configuration confirm these native revisions. QuickJS changed since v1.0.18; c-vector did not. The QuickJS-KT and QuickJS license blobs match the committed license texts exactly; c-vector matches after whitespace normalization. Machine-readable provenance is recorded in `third_party/quickjs-kt/UPSTREAM.json`. Published Maven artifact provenance and all packaged notices require a separate release audit.
 
 ## Kotlin standard library
 

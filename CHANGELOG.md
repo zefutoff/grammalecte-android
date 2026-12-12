@@ -6,9 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0-rc2]
+
+Internal release candidate; validation pending, not published.
+
+### Changed
+
+- Updated QuickJS-KT to 1.1.0 and its embedded native QuickJS revision (#144).
+- Enriched the release SBOM with project version/license metadata and native QuickJS/c-vector provenance; added regression checks.
+
 ## [1.1.0-rc1]
 
-Release candidate under validation; not published.
+Internal signed candidate; API 26 and physical upgrade acceptance recorded on 2026-12-12. Not published.
 
 ### Added
 

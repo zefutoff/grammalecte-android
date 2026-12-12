@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { enrichReleaseMetadata, readReleaseContext } from "./sbom-release-metadata.mjs";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptDirectory, "..");
@@ -201,12 +202,6 @@ if (staleAnnotations) {
     }
 }
 
-bom.components.sort((left, right) =>
-    String(left["bom-ref"] ?? "").localeCompare(
-        String(right["bom-ref"] ?? ""),
-    ),
-);
-
 const engineDependency = bom.dependencies.find(
     (dependency) => dependency.ref === engineRef,
 );
@@ -230,6 +225,14 @@ if (!bom.dependencies.some(
         dependsOn: [],
     });
 }
+
+enrichReleaseMetadata(bom, readReleaseContext(root));
+
+bom.components.sort((left, right) =>
+    String(left["bom-ref"] ?? "").localeCompare(
+        String(right["bom-ref"] ?? ""),
+    ),
+);
 
 bom.dependencies.sort((left, right) =>
     String(left.ref ?? "").localeCompare(

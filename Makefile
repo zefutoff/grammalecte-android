@@ -15,6 +15,7 @@ check:
 	./tools/run-actionlint.sh
 	node tools/check-fdroid-metadata.mjs
 	node tools/test-js-bridge.mjs
+	node --test tools/test-sbom-release.mjs
 	python3 -m unittest discover -s tools -p 'test_instrumentation_results.py' -v
 	$(GRADLE) --no-daemon ktlintCheck :core:test :engine-grammalecte:test :spellchecker:test :app:lintDebug
 
