@@ -1,12 +1,19 @@
 # Grammalecte Android - Project State
 
-> **Latest verified checkpoint:** 2026-12-03 (Europe/Paris).
+> **Latest verified checkpoint:** 2026-12-12 (Europe/Paris).
 > **Repository:** https://github.com/zefutoff/grammalecte-android
-> **Reference `main` commit:** `678d5f23e2b092d4eb8ac5f25650572a3d475325` (PR #142 squash merge, 2026-12-03).
-> **Historical context:** Earlier 2026-12-01, 2026-11-30, 2026-11-27 (keyboard compatibility), 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
+> **Reference `main` commit:** `fbc09bb06d77c2c1fbeb1b613f2eea98ddab0d06` (PR #144 squash merge, 2026-12-09; signed RC1 source remains #142).
+> **Historical context:** Earlier 2026-12-03, 2026-12-01, 2026-11-30, 2026-11-27 (keyboard compatibility), 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
 > **Change policy:** Verify live GitHub state before operations; this documentation records evidence, not approval to merge, close issues, release builds or change CI.
 
-## Current operational checkpoint — 2026-12-03 (signed 1.1.0-rc1)
+## Current operational checkpoint — 2026-12-12 (API 26 signed upgrade)
+
+- Maintainer confirmed all 13 API 26 signed migration checks from published v1.0.0 to 1.1.0-rc1 on 2026-12-12: in-place installation, retained dictionary/rules/preferences/activation, dictionary search and CRUD, spelling/grammar, selected-text and IME correction, offline operation and persistence after reboot. These are reported results, not independently observed device logs. See [RC1 acceptance](docs/releases/v1.1.0-rc1-acceptance.md).
+- Signed RC1 remains source `678d5f23e2b092d4eb8ac5f25650572a3d475325`, workflow 47205142048, APK SHA-256 `0a9d33ab3afe35da8c92679824ef717d75a0bb1ac1dde7fda810f17aa2a8e083`. Physical signed acceptance, fresh-install and relevant visual/accessibility checks remain pending.
+- [#144](https://github.com/zefutoff/grammalecte-android/pull/144) merged 2026-12-09 at `fbc09bb06d77c2c1fbeb1b613f2eea98ddab0d06`: QuickJS-KT 1.0.18 → 1.1.0 and verification metadata. Post-merge [CI](https://github.com/zefutoff/grammalecte-android/actions/runs/48363708605) and [CodeQL](https://github.com/zefutoff/grammalecte-android/actions/runs/48363708601) succeeded. The signed RC1 tests do not cover the new runtime. Review upstream native revisions and license notices, regenerate/reconcile the SBOM, and repeat release and device checks on any new candidate containing #144, with a new versionCode.
+- Open PRs at checkpoint: #143 (this documentation), Dependabot #145/#146/#147. No unrelated merge authorized. #141 remains open, as do #50 and #85. No new release or F-Droid submission authorized.
+
+## Historical operational checkpoint — 2026-12-03 (signed 1.1.0-rc1)
 
 - [#142](https://github.com/zefutoff/grammalecte-android/pull/142) squash-merged with maintainer authorization at `678d5f23e2b092d4eb8ac5f25650572a3d475325`; main versionName 1.1.0-rc1/versionCode 4. Prior #140 documentation-only merge `d4f19d5b` and #139 post-merge CI/CodeQL succeeded.
 - Candidate PR checks all passed, including 211 executed instrumentation tests and byte-identical unsigned builds. Post-merge [CI](https://github.com/zefutoff/grammalecte-android/actions/runs/47203681150) and [CodeQL](https://github.com/zefutoff/grammalecte-android/actions/runs/47203681030) succeeded.
