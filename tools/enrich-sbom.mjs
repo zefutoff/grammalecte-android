@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { enrichReleaseMetadata, readReleaseContext } from "./sbom-release-metadata.mjs";
@@ -227,6 +228,34 @@ if (!bom.dependencies.some(
 }
 
 enrichReleaseMetadata(bom, readReleaseContext(root));
+
+// Gradle may return cached generator metadata from an earlier workflow.
+// Stamp this enrichment's actual checkout and workflow, not the cached run.
+const sourceCommit = execFileSync("git", ["rev-parse", "HEAD"], {
+    cwd: root,
+    encoding: "utf8",
+}).trim();
+if (!/^[a-f0-9]{40}$/.test(sourceCommit)) {
+    fail("Invalid Git source commit");
+}
+const project = bom.metadata.component;
+project.properties = [
+    ...(project.properties ?? []).filter(p => p.name !== "grammalecte-android:sourceCommit"),
+    { name: "grammalecte-android:sourceCommit", value: sourceCommit },
+];
+project.externalReferences = [
+    ...(project.externalReferences ?? []).filter(r => !["build-system", "vcs"].includes(r.type)),
+    { type: "vcs", url: "https://github.com/zefutoff/grammalecte-android/tree/" + sourceCommit },
+];
+if (process.env.GITHUB_ACTIONS === "true" &&
+    process.env.GITHUB_REPOSITORY === "zefutoff/grammalecte-android" &&
+    /^[0-9]+$/.test(process.env.GITHUB_RUN_ID ?? "")) {
+    project.externalReferences.push({
+        type: "build-system",
+        url: "https://github.com/zefutoff/grammalecte-android/actions/runs/" + process.env.GITHUB_RUN_ID,
+    });
+}
+bom.metadata.timestamp = new Date().toISOString();
 
 bom.components.sort((left, right) =>
     String(left["bom-ref"] ?? "").localeCompare(

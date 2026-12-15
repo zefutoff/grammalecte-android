@@ -1,4 +1,7 @@
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.process.ExecOperations
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import javax.inject.Inject
 
 plugins {
     alias(libs.plugins.compose.compiler)
@@ -39,8 +42,8 @@ android {
         applicationId = "fr.zefut.grammalecte"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.1.0-rc2"
+        versionCode = 6
+        versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -114,4 +117,70 @@ dependencies {
     androidTestImplementation(libs.androidx.test.rules)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.espresso.core)
+}
+
+// Package original license/NOTICE bytes from the exact release runtime archives.
+// The task only consumes files, not a live Gradle Configuration at execution time.
+abstract class BundleReleaseLicenses : DefaultTask() {
+    @get:Internal
+    abstract val repositoryRoot: DirectoryProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val generator: RegularFileProperty
+
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val trackedNotices: ConfigurableFileCollection
+
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val runtimeArchives: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @get:Inject
+    abstract val execOperations: ExecOperations
+
+    @TaskAction
+    fun bundle() {
+        execOperations.exec {
+            commandLine(
+                listOf(
+                    "python3",
+                    generator.get().asFile.absolutePath,
+                    "--root",
+                    repositoryRoot.get().asFile.absolutePath,
+                    "bundle",
+                    "--output",
+                    outputDirectory.get().asFile.absolutePath,
+                ) + runtimeArchives.files.map { it.absolutePath }.sorted(),
+            )
+        }
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        val externalArchives =
+            variant.runtimeConfiguration.incoming
+                .artifactView {
+                    componentFilter { it is ModuleComponentIdentifier }
+                }.files
+
+        val bundleLicenses =
+            tasks.register<BundleReleaseLicenses>("bundleReleaseLicenses") {
+                repositoryRoot.set(rootProject.layout.projectDirectory)
+                generator.set(rootProject.layout.projectDirectory.file("tools/release_licenses.py"))
+                trackedNotices.from(
+                    rootProject.file("LICENSE"),
+                    rootProject.file("THIRD_PARTY_NOTICES.md"),
+                    rootProject.file("third_party"),
+                )
+                runtimeArchives.from(externalArchives)
+                outputDirectory.set(layout.buildDirectory.dir("generated/release-license-assets"))
+            }
+        variant.sources.assets?.addGeneratedSourceDirectory(bundleLicenses, BundleReleaseLicenses::outputDirectory)
+    }
 }
