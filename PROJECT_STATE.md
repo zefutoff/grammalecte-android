@@ -2,14 +2,15 @@
 
 > **Latest verified checkpoint:** 2026-12-15 (Europe/Paris).
 > **Repository:** https://github.com/zefutoff/grammalecte-android
-> **Reference `main` commit:** `fb7ceb9984e746092576c2e8dd68a0a00ca88710` (PR #149 squash merge; signed RC2 source remains #148).
+> **Reference `main` commit:** `1bbfe46d7967ac81e857baebc75aa5cb357673f5` (PR #150 squash merge; stable source, not published).
 > **Historical context:** Earlier 2026-12-03, 2026-12-01, 2026-11-30, 2026-11-27 (keyboard compatibility), 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
 > **Change policy:** Verify live GitHub state before operations; this documentation records evidence, not approval to merge, close issues, release builds or change CI.
 
-## Current operational checkpoint — 2026-12-15 (stable preparation)
+## Current operational checkpoint — 2026-12-15 (stable merged, signing pending)
 
 - #149 merged at `fb7ceb9984e746092576c2e8dd68a0a00ca88710`; RC2 functional acceptance recorded (30/30 manual + 211 automated checks). Post-merge CI 49643416474 and CodeQL 49643416536 passed. Maintainer authorized the remaining stable release steps, contingent on final checks.
-- Draft #150 prepares stable versionName 1.1.0/versionCode 6 on the accepted RC2 runtime versions. Adds deterministic release license assets and runtime verification, checks source/run metadata in the SBOM, and updates release/store notes. Final artifact audit, CI, signed stable acceptance, public tag/release and new F-Droid recipe remain pending. Do not merge unrelated Dependabot updates.
+- [#150](https://github.com/zefutoff/grammalecte-android/pull/150) merged at `1bbfe46d7967ac81e857baebc75aa5cb357673f5` with maintainer authorization. VersionName 1.1.0/versionCode 6, unchanged RC2 runtime dependencies and production package. All candidate checks passed: CI, CodeQL, 211 instrumented tests, byte-identical unsigned APK SHA-256 `7544e59508f813c5d40211d549c6042329073e4aa02cae3cc12ccaf6807c25d0`. Audit artifact 16930421988 checked: 67 binary Maven archives, 21 license/provenance assets, independent QuickJS AAR SHA-256 matches; all eight native library bytes match their source archives per report. Exact merge tree matches tested PR head.
+- Post-merge checks: [CI 49647480621](https://github.com/zefutoff/grammalecte-android/actions/runs/49647480621) (in_progress at checkpoint), [CodeQL 49647480630](https://github.com/zefutoff/grammalecte-android/actions/runs/49647480630) (in_progress at checkpoint). Sign exact stable source only after green checks. Preserve RC2 environments; validate direct v1.0.0-to-stable migration on a separate AVD, RC2-to-stable on existing API 26 AVD and physical device, and a fresh-install smoke. Final signed distribution audit and public tag/release remain pending; F-Droid recipe follows exact accepted stable artifacts. See [stable acceptance notes](docs/releases/v1.1.0.md). Do not merge unrelated Dependabot updates or this documentation checkpoint before signing.
 
 ## Historical operational checkpoint — 2026-12-15 (signed RC2 functionally accepted)
 
