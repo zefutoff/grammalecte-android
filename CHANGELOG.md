@@ -6,9 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0]
+
+Stable release preparation; not published until signed acceptance.
+
+### Added
+
+- Bundle project and upstream license/NOTICE texts, including notices from resolved runtime archives, in the release APK.
+- Verify release runtime binary hashes against the SBOM and committed Gradle verification metadata, and record native library and license asset evidence.
+
+### Changed
+
+- Promote the functionally accepted RC2 improvements to stable with versionCode 6; see the RC1 and RC2 entries for the full feature history.
+- Stamp SBOM source and current workflow metadata rather than retaining stale cached build references.
+
 ## [1.1.0-rc2]
 
-Internal release candidate; validation pending, not published.
+Internal signed release candidate; 30/30 manual acceptance checks and 211/211 instrumented tests passed on 2026-12-15. Not published.
 
 ### Changed
 

@@ -1,0 +1,5 @@
+Interface Material 3 modernisée et configuration guidée.
+Recherche et modification des mots du dictionnaire personnel.
+Avertissement si le clavier désactive le correcteur système.
+Moteur QuickJS actualisé, licences embarquées et inventaire vérifié.
+Correction toujours hors ligne, sans permission Internet.

@@ -91,6 +91,9 @@ jobs:
       - name: Generate and validate runtime SBOM
         run: make sbom
 
+      - name: Verify signed release license assets and runtime provenance
+        run: make release-audit APK=app/build/outputs/apk/release/app-release-signed.apk
+
       - name: Record release checksums
         run: |
           sha256sum \
@@ -101,6 +104,9 @@ jobs:
             build/reports/sbom/grammalecte-android.cdx.json \
             > build/reports/sbom/grammalecte-android.cdx.json.sha256
 
+          sha256sum build/reports/release-audit/runtime-audit.json build/reports/release-audit/license-bundle.zip > build/reports/release-audit/SHA256SUMS
+
+          cat build/reports/release-audit/SHA256SUMS
           cat app/build/outputs/apk/release/app-release-signed.apk.sha256
           cat build/reports/sbom/grammalecte-android.cdx.json.sha256
 
@@ -113,6 +119,7 @@ jobs:
             app/build/outputs/apk/release/app-release-signed.apk.sha256
             build/reports/sbom/grammalecte-android.cdx.json
             build/reports/sbom/grammalecte-android.cdx.json.sha256
+            build/reports/release-audit/
           if-no-files-found: error
           retention-days: 14
 

@@ -1,6 +1,7 @@
 GRADLE := ./gradlew
+APK ?= app/build/outputs/apk/release/app-release-unsigned.apk
 
-.PHONY: bootstrap vendor check performance-check stress-check release-reproducibility fdroid-reproducibility signed-release unsigned-release sbom test lint assemble instrumented refresh-verification-metadata clean
+.PHONY: release-audit bootstrap vendor check performance-check stress-check release-reproducibility fdroid-reproducibility signed-release unsigned-release sbom test lint assemble instrumented refresh-verification-metadata clean
 
 bootstrap:
 	./tools/bootstrap-gradle-wrapper.sh
@@ -17,6 +18,7 @@ check:
 	node tools/test-js-bridge.mjs
 	node --test tools/test-sbom-release.mjs
 	python3 -m unittest discover -s tools -p 'test_instrumentation_results.py' -v
+	python3 -m unittest discover -s tools -p 'test_release_licenses.py' -v
 	$(GRADLE) --no-daemon ktlintCheck :core:test :engine-grammalecte:test :spellchecker:test :app:lintDebug
 
 performance-check:
@@ -57,6 +59,9 @@ sbom:
 	$(GRADLE) --no-daemon cyclonedxBom
 	node tools/enrich-sbom.mjs
 	node tools/check-sbom.mjs
+
+release-audit:
+	python3 tools/release_licenses.py audit --apk "$(APK)"
 
 test:
 	$(GRADLE) --no-daemon :core:test :engine-grammalecte:test :spellchecker:test
