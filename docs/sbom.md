@@ -84,7 +84,7 @@ provenance records, not an independently reproduced upstream AAR build.
 
 The validator rejects missing or duplicate components, stale project versions,
 incorrect native revisions/licenses, missing graph edges and dangling references.
-Synthetic regression tests are included in `make check`.
+Synthetic regression tests are included in `make check`. The enrichment stamps the exact Git checkout and current GitHub Actions run (if applicable), replacing stale cached generator build references.
 
 ## Resolved dependency normalization
 
@@ -124,10 +124,15 @@ The GitHub Actions release artifact contains:
 - the signed APK;
 - the signed APK SHA-256 checksum;
 - the CycloneDX JSON SBOM;
-- the SBOM SHA-256 checksum.
+- the SBOM SHA-256 checksum;
+- a runtime audit report and deterministic license ZIP, with their SHA-256 checksums.
 
 The SBOM does not replace THIRD_PARTY_NOTICES.md or the final third-party
-license review. Those remain separate human-reviewed release requirements.
+license review. Run make release-audit after building the release APK and
+SBOM to reconcile original runtime archive bytes, committed verification pins,
+packaged license assets and native library inventory. See docs/release.md.
+These checks complement, rather than replace, source review and human review
+of the actual notice contents.
 
 ## Maintenance
 

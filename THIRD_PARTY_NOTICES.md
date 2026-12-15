@@ -73,7 +73,7 @@ License text:
 
     third_party/licenses/c-vector/LICENSE
 
-The upstream v1.1.0 Git tree and CMake configuration confirm these native revisions. QuickJS changed since v1.0.18; c-vector did not. The QuickJS-KT and QuickJS license blobs match the committed license texts exactly; c-vector matches after whitespace normalization. Machine-readable provenance is recorded in `third_party/quickjs-kt/UPSTREAM.json`. Published Maven artifact provenance and all packaged notices require a separate release audit.
+The upstream v1.1.0 Git tree and CMake configuration confirm these native revisions. QuickJS changed since v1.0.18; c-vector did not. The QuickJS-KT and QuickJS license blobs match the committed license texts exactly; c-vector matches after whitespace normalization. Machine-readable provenance is recorded in `third_party/quickjs-kt/UPSTREAM.json`. Published Maven artifact provenance is checked separately by the release audit, including an independent Maven Central AAR download and SHA-256 comparison. This is not a source-to-binary rebuild of QuickJS-KT.
 
 ## Kotlin standard library
 
@@ -182,6 +182,17 @@ License and upstream NOTICE files:
 Shared Apache-2.0 license text:
 
     third_party/licenses/apache-2.0/LICENSE.txt
+
+## Release distribution
+
+The release APK includes this document, the project's license, the preserved
+upstream texts listed above, and the license/NOTICE entries from resolved
+runtime archives under assets/licenses/. The runtime index identifies each
+original archive SHA-256 and notice member path. The release audit verifies
+those bytes against the original archives and the runtime SBOM, and produces
+a separate license bundle and audit report for publication. The release tag
+and the immutable upstream references identify the corresponding source.
+See docs/release.md for the required final review.
 
 ## Maintenance
 

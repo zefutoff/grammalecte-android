@@ -31,7 +31,7 @@ The expected artifact is:
 The initial validation produced identical unsigned APKs from two independent
 worktrees.
 
-The current RC2 source-tree release build configuration uses:
+The planned 1.1.0 stable source-tree release build configuration uses:
 
 - Gradle 9.6.1;
 - Android Gradle Plugin 9.5.3;
@@ -118,13 +118,47 @@ The workflow uses the protected `release` environment and is restricted to
 the `main` branch. Its signing material is stored only as GitHub environment
 secrets.
 
-The workflow currently uploads the signed APK and its SHA-256 checksum as
-GitHub Actions artifacts. It does not create or publish a GitHub Release.
+The workflow uploads the signed APK, SBOM, runtime audit JSON, license ZIP and checksums as GitHub Actions artifacts. It does not create or publish a GitHub Release.
 
 The workflow does not automatically publish a GitHub Release.
 The first signed release candidate, `v1.0.0-rc1`, was published
 separately with its APK, CycloneDX SBOM and `SHA256SUMS`.
 Future releases must preserve the existing signing identity.
+
+## Distribution licenses and runtime provenance
+
+Release builds require Python 3 (standard library only). The Android Gradle
+release variant generates assets/licenses from the tracked project license,
+THIRD_PARTY_NOTICES.md, vendored license/provenance files, and verbatim
+LICENSE/NOTICE/copyright entries in its resolved runtime JAR/AAR archives,
+including nested JARs. Entries are deduplicated by SHA-256 and indexed by
+original artifact hash and member path; generated assets contain no local
+absolute paths or timestamps. No additional downloads are made by this
+packaging task.
+
+After building and generating the SBOM, run:
+
+    make release-audit
+    make release-audit APK=app/build/outputs/apk/release/app-release-signed.apk AUDIT_ARGS=--verify-upstream-quickjs
+
+The audit compares each binary Maven component's SBOM SHA-256 with committed
+Gradle verification metadata and the original archive bytes in Gradle's cache,
+checks the final APK's generated license asset contents, accounts for packaged
+native libraries and records source/APK/SBOM hashes. POM-only entries record
+metadata pins and available verified cached metadata; they are not counted as
+distributed binary archives. The optional Maven Central check independently
+downloads the QuickJS Android AAR URL from its checksum-verified module
+metadata and compares the bytes to the committed pin and SBOM. Release PR
+and signed workflows require this check. It does not independently rebuild
+upstream binaries from source.
+
+Review build/reports/release-audit/runtime-audit.json and license-bundle.zip
+before publication. Publish both along with the exact accepted APK, SBOM and
+SHA256SUMS. The release tag must point to the exact signed source commit.
+Provide access to corresponding source under the project's GPL license,
+including pinned vendored engine source and build scripts; the license bundle
+does not replace that obligation. F-Droid must rebuild the same release
+including these assets; its recipe needs Python 3 at build time.
 
 ## Release checklist
 
@@ -141,9 +175,10 @@ Future releases must preserve the existing signing identity.
 10. The application still satisfies the documented offline-only invariant.
 11. Real spelling and grammar correction are smoke-tested on a physical device.
 12. `SpellCheckerService`, `PROCESS_TEXT` and IME setup are checked on the target release build.
-13. Third-party notices and licenses are reviewed.
+13. Third-party notices and licenses are reviewed; runtime audit passes, and the final APK contains the verified license assets.
 14. The changelog contains all user-visible changes.
-15. Release metadata records the Android app version and embedded Grammalecte revision.
+15. Release metadata records the Android app version, exact source commit and embedded Grammalecte revision.
+16. Signed stable upgrades from published v1.0.0 and the accepted RC, and a fresh-install smoke test, are accepted before publication.
 
 ## Build environment
 

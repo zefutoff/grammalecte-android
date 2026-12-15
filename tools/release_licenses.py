@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
@@ -213,9 +214,47 @@ def verify_native_libraries(apk, archives):
     return results
 
 
-def audit(root, sbom_path, apk, cache, output):
+def verify_quickjs_upstream(rows, pins, cache):
+    """Fetch the reviewed Android AAR separately from Maven Central, not the Gradle cache."""
+    targets = [row for row in rows
+               if row["purl"].startswith("pkg:maven/io.github.dokar3/quickjs-kt-android@")]
+    require(len(targets) == 1, "Expected exactly one QuickJS Android artifact")
+    target = targets[0]
+    version = target["purl"].split("@", 1)[1].split("?", 1)[0]
+    key = ("io.github.dokar3", "quickjs-kt-android", version)
+    names = set()
+    for path in cached_files(cache, key):
+        if path.suffix != ".module" or digest(path.read_bytes()) not in pins[key].get(path.name, set()):
+            continue
+        metadata = json.loads(path.read_text(encoding="utf-8"))
+        for variant in metadata.get("variants", []):
+            for artifact in variant.get("files", []):
+                if artifact.get("name") in target["pinned_artifacts"]:
+                    declared = artifact.get("sha256")
+                    require(not declared or declared == target["sha256"],
+                            "QuickJS published module checksum mismatch")
+                    names.add(artifact["url"])
+    require(len(names) == 1, "Cannot identify QuickJS AAR URL from verified module metadata")
+    name = next(iter(names))
+    require(re.fullmatch(r"[A-Za-z0-9_.+-]+\.aar", name) is not None, "Unexpected QuickJS AAR URL")
+    url = "https://repo.maven.apache.org/maven2/io/github/dokar3/quickjs-kt-android/" + version + "/" + name
+    # Download to a temporary directory, never publish the upstream binary in the audit ZIP.
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "quickjs.aar"
+        subprocess.run(["curl", "--fail", "--location", "--proto", "=https",
+                        "--proto-redir", "=https", "--retry", "3", "--connect-timeout", "15",
+                        "--max-time", "120", "--silent", "--show-error", "--output", str(path), url],
+                       check=True)
+        sha = digest(path.read_bytes())
+    require(sha == target["sha256"], "Independent Maven Central QuickJS AAR hash mismatch")
+    print("Independent QuickJS Maven Central AAR SHA-256 verified:", sha)
+    return {"url": url, "sha256": sha, "matches_gradle_pin_and_sbom": True}
+
+
+def audit(root, sbom_path, apk, cache, output, verify_upstream=False):
     bom = json.loads(sbom_path.read_text(encoding="utf-8"))
-    rows, archives = audit_runtime(bom, read_pins(root / "gradle/verification-metadata.xml"), cache)
+    pins = read_pins(root / "gradle/verification-metadata.xml")
+    rows, archives = audit_runtime(bom, pins, cache)
     expected = make_bundle(root, archives.values())
     verify_packaged_assets(apk, expected)
     native = verify_native_libraries(apk, archives)
@@ -238,6 +277,8 @@ def audit(root, sbom_path, apk, cache, output):
         "scope": "Resolved runtime archive bytes versus committed Gradle pins and SBOM; "
                  "embedded upstream notice bytes. This is not a source-to-binary rebuild of dependencies.",
     }
+    if verify_upstream:
+        report["quickjs_maven_central"] = verify_quickjs_upstream(rows, pins, cache)
     output.mkdir(parents=True, exist_ok=True)
     (output / "runtime-audit.json").write_bytes(json_bytes(report))
     write_license_zip(output / "license-bundle.zip", expected)
@@ -257,11 +298,12 @@ def main():
     check.add_argument("--sbom", type=Path, default=Path("build/reports/sbom/grammalecte-android.cdx.json"))
     check.add_argument("--cache", type=Path, default=Path(os.environ.get("GRADLE_USER_HOME", Path.home() / ".gradle")) / "caches/modules-2/files-2.1")
     check.add_argument("--output", type=Path, default=Path("build/reports/release-audit"))
+    check.add_argument("--verify-upstream-quickjs", action="store_true")
     args = parser.parse_args()
     if args.command == "bundle":
         write_assets(args.root, args.output, args.archives)
     else:
-        audit(args.root, args.sbom, args.apk, args.cache, args.output)
+        audit(args.root, args.sbom, args.apk, args.cache, args.output, args.verify_upstream_quickjs)
 
 
 if __name__ == "__main__":

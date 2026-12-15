@@ -92,7 +92,7 @@ jobs:
         run: make sbom
 
       - name: Verify signed release license assets and runtime provenance
-        run: make release-audit APK=app/build/outputs/apk/release/app-release-signed.apk
+        run: make release-audit APK=app/build/outputs/apk/release/app-release-signed.apk AUDIT_ARGS=--verify-upstream-quickjs
 
       - name: Record release checksums
         run: |

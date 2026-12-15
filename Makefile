@@ -1,5 +1,6 @@
 GRADLE := ./gradlew
 APK ?= app/build/outputs/apk/release/app-release-unsigned.apk
+AUDIT_ARGS ?=
 
 .PHONY: release-audit bootstrap vendor check performance-check stress-check release-reproducibility fdroid-reproducibility signed-release unsigned-release sbom test lint assemble instrumented refresh-verification-metadata clean
 
@@ -61,7 +62,7 @@ sbom:
 	node tools/check-sbom.mjs
 
 release-audit:
-	python3 tools/release_licenses.py audit --apk "$(APK)"
+	python3 tools/release_licenses.py audit --apk "$(APK)" $(AUDIT_ARGS)
 
 test:
 	$(GRADLE) --no-daemon :core:test :engine-grammalecte:test :spellchecker:test
