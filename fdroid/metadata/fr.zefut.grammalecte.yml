@@ -26,9 +26,20 @@ Builds:
     build: JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 gradlew-fdroid :app:assembleRelease
       --no-daemon --no-build-cache --no-configuration-cache
 
+  - versionName: 1.1.0
+    versionCode: 6
+    commit: 6ae1db7923279626b831e345c6121beb5979af89
+    sudo:
+      - echo "deb https://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list
+      - apt-get update
+      - apt-get install -y -t bookworm openjdk-17-jdk-headless python3
+    output: app/build/outputs/apk/release/app-release-unsigned.apk
+    build: JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 gradlew-fdroid :app:assembleRelease
+      --no-daemon --no-build-cache --no-configuration-cache
+
 AllowedAPKSigningKeys: 0d8ac9f2341257482c8380be5758169f889e606691787d13edbbb9649a2f3144
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 1.0.0-rc1
-CurrentVersionCode: 2
+CurrentVersion: 1.1.0
+CurrentVersionCode: 6
