@@ -6,9 +6,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0]
+
+Stable release preparation; not published until signed acceptance.
+
+### Added
+
+- Bundle project and upstream license/NOTICE texts, including notices from resolved runtime archives, in the release APK.
+- Verify release runtime binary hashes against the SBOM and committed Gradle verification metadata, and record native library and license asset evidence.
+
+### Changed
+
+- Promote the functionally accepted RC2 improvements to stable with versionCode 6; see the RC1 and RC2 entries for the full feature history.
+- Stamp SBOM source and current workflow metadata rather than retaining stale cached build references.
+
+## [1.1.0-rc2]
+
+Internal signed release candidate; 30/30 manual acceptance checks and 211/211 instrumented tests passed on 2026-12-15. Not published.
+
+### Changed
+
+- Updated QuickJS-KT to 1.1.0 and its embedded native QuickJS revision (#144).
+- Enriched the release SBOM with project version/license metadata and native QuickJS/c-vector provenance; added regression checks.
+
 ## [1.1.0-rc1]
 
-Release candidate under validation; not published.
+Internal signed candidate; API 26 and physical upgrade acceptance recorded on 2026-12-12. Not published.
 
 ### Added
 

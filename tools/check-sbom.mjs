@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readReleaseContext, validateReleaseMetadata } from "./sbom-release-metadata.mjs";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptDirectory, "..");
@@ -230,6 +231,12 @@ for (const component of bom.components) {
     if (group === "org.json" && name === "json") {
         fail("test-only org.json dependency present");
     }
+}
+
+try {
+    validateReleaseMetadata(bom, readReleaseContext(root));
+} catch (error) {
+    fail(error.message);
 }
 
 console.log("SBOM validation OK.");

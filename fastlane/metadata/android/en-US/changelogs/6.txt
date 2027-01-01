@@ -1,0 +1,5 @@
+Modern Material 3 interface and guided setup.
+Search and edit personal dictionary words.
+Warning when the keyboard disables the system spellchecker.
+Updated QuickJS runtime, bundled licenses and verified inventory.
+Correction remains offline, without Internet permission.
