@@ -2,11 +2,17 @@
 
 > **Latest verified checkpoint:** 2027-01-01 (Europe/Paris).
 > **Repository:** https://github.com/zefutoff/grammalecte-android
-> **Reference `main` commit:** `6ae1db7923279626b831e345c6121beb5979af89` (exact signed stable source; not published).
+> **Reference `main` commit:** `491c29097b2627c224bf34fd7bf99496fe857aec` (published stable checkpoint).
 > **Historical context:** Earlier 2026-12-03, 2026-12-01, 2026-11-30, 2026-11-27 (keyboard compatibility), 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
 > **Change policy:** Verify live GitHub state before operations; this documentation records evidence, not approval to merge, close issues, release builds or change CI.
 
-## Current operational checkpoint — 2027-01-01 (signed stable accepted, publication pending)
+## Current operational checkpoint — 2027-01-01 (v1.1.0 published)
+
+- [Stable v1.1.0](https://github.com/zefutoff/grammalecte-android/releases/tag/v1.1.0) published 2027-01-01 16:21:06 UTC, versionCode 6. Tag verified at exact signed source `6ae1db7923279626b831e345c6121beb5979af89`; GitHub asset digests match accepted APK, SBOM, audit and license archive. SHA256SUMS present.
+- #153 and #154 merged; post-merge CI and CodeQL passed. Eight French screenshots updated on main; English gallery unchanged. Signed tag predates screenshot updates.
+- F-Droid recipe update proposed below; upstream lint/scanner/build/reconstruction and submission pending. #141 and #85 remain open. Dependabot #152/#147 green at previous heads, #146 CodeQL failure; recheck before merging.
+
+## Historical operational checkpoint — 2027-01-01 (signed stable accepted, publication pending)
 
 - Exact signed source: `6ae1db7923279626b831e345c6121beb5979af89` (#151, documentation only after #150). Post-merge CI 49647480621/49650150394 and CodeQL 49647480630/49650150048 passed.
 - Signed workflows 49790430295 and [53035456208](https://github.com/zefutoff/grammalecte-android/actions/runs/53035456208) produced identical APK SHA-256 `c9a28f9b883c06d43ad2d7197ecaf1507bde7377264c69d94966fa3807124dbd`. Official signer unchanged, no INTERNET, F-Droid reconstruction identical per workflow. Downloaded artifact 18357679744 independently matched archive digest and ZIP integrity; audit source/APK/SBOM hashes match, 114 SBOM components, 107 Maven components, 67 binary archives, 21 license assets, eight native libraries. See stable acceptance notes.
