@@ -1,0 +1,1 @@
+Version candidate 1.1.0-rc2 : mise à jour de QuickJS-KT et du moteur d’exécution natif, amélioration de l’inventaire des composants et des licences. Les améliorations d’interface et de dictionnaire personnel de la RC1 restent incluses. Fonctionnement hors ligne.

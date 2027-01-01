@@ -1,0 +1,1 @@
+Release candidate 1.1.0-rc2: updated QuickJS-KT and its native runtime, improved component and license inventory. Includes the interface and personal dictionary improvements from RC1. Fully offline.
