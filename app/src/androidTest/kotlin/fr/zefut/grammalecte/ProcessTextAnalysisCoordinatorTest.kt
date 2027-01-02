@@ -76,7 +76,7 @@ class ProcessTextAnalysisCoordinatorTest {
             assertTrue(firstStarted.await(10, TimeUnit.SECONDS))
 
             coordinator.analyze("second") { result ->
-                result.getOrThrow()
+                assertEquals(emptyList<GrammarIssue>(), result.getOrThrow())
                 deliveredTexts.add("second")
                 secondDelivered.countDown()
             }
@@ -186,7 +186,7 @@ class ProcessTextAnalysisCoordinatorTest {
 
         try {
             coordinator.analyze("texte de test") { result ->
-                result.getOrThrow()
+                assertEquals(emptyList<GrammarIssue>(), result.getOrThrow())
                 deliveries.incrementAndGet()
             }
 
