@@ -43,6 +43,7 @@ class GrammalecteQuickJsEngine internal constructor(
 
     private val lock = Any()
     private var runtime: QuickJs? = null
+    private var formatterLoaded = false
     private var appliedRuleOverrides: Map<String, Boolean>? = null
     private var appliedDictionary: GrammalecteDictionary? = null
     private var appliedPersonalDictionaryWords: List<String>? = null
@@ -88,6 +89,35 @@ class GrammalecteQuickJsEngine internal constructor(
             suggestions = json.getJSONArray("suggestions").toStringList().take(safeLimit),
         )
     }
+
+    fun formatTypography(
+        text: String,
+        rules: Set<TypographicRule> = TypographicRule.entries.toSet(),
+    ): String =
+        synchronized(lock) {
+            if (text.isBlank() || rules.isEmpty()) return@synchronized text
+            val js = runtime ?: createRuntime().also { runtime = it }
+            runBlocking {
+                if (!formatterLoaded) {
+                    js.evaluate<Any?>(assetLoader.readText("grammalecte/fr/textformatter.js"))
+                    formatterLoaded = true
+                }
+                val formatterRules = JSONArray(TypographicRule.entries.filter { it in rules }.map { it.upstreamId })
+                val encodedText = JSONObject.quote(text)
+                js.evaluate<String>(
+                    """
+                    (() => {
+                        const formatter = new TextFormatter();
+                        const rules = $formatterRules;
+                        return $encodedText.split(/(\x60[^\x60]*\x60|\S*(?:[a-z][a-z0-9+.-]*:\/\/|@|www\.)\S*)/gi)
+                            .map((part, index) => index % 2 ? part :
+                                rules.reduce((value, rule) => formatter.formatTextRule(value, rule), part))
+                            .join("");
+                    })()
+                    """.trimIndent(),
+                )
+            }
+        }
 
     fun selectedDictionary(): GrammalecteDictionary {
         synchronizeStoredDictionary()
@@ -676,6 +706,7 @@ class GrammalecteQuickJsEngine internal constructor(
         synchronized(lock) {
             runtime?.close()
             runtime = null
+            formatterLoaded = false
             appliedRuleOverrides = null
             appliedDictionary = null
             appliedPersonalDictionaryWords = null
