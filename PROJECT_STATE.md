@@ -2,9 +2,16 @@
 
 > **Latest verified checkpoint:** 2027-01-02 (Europe/Paris).
 > **Repository:** https://github.com/zefutoff/grammalecte-android
-> **Reference `main` commit:** `215d0f72df704ac19632ca83adf102e963c640a2` (F-Droid submission checkpoint).
+> **Reference `main` commit:** `f431e81933c3dfa718b32abe161f6f578fcf0ffa` (linguistic research merge).
 > **Historical context:** Earlier 2026-12-03, 2026-12-01, 2026-11-30, 2026-11-27 (keyboard compatibility), 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
 > **Change policy:** Verify live GitHub state before operations; this documentation records evidence, not approval to merge, close issues, release builds or change CI.
+
+## Current operational checkpoint — 2027-01-02 (linguistic research)
+
+- #159 merged at `f431e81933c3dfa718b32abe161f6f578fcf0ffa` with maintainer approval; all four PR workflows passed. Post-merge checks pending verification.
+- JVM and Android API 26/35/37 feasibility confirmed for formatter, conjugator and lexical lookup. 214 instrumentation executions passed; exploratory metrics in `docs/linguistic-tools-research.md`. No production changes.
+- Next feature sequence: #162 formatter, #163 conjugator, #164 lexical analysis. Feature-specific physical tests, option isolation, production performance and release packaging checks remain outstanding. Keep Algoo pin unchanged pending upstream reply; thesaurus deferred.
+- #158 research closure pending explicit acceptance of remaining validation allocation.
 
 ## Current operational checkpoint — 2027-01-02 (F-Droid resubmission)
 
