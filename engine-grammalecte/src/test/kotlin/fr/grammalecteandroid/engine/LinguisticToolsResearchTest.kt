@@ -81,6 +81,35 @@ class LinguisticToolsResearchTest {
                     "0",
                     js.evaluate<String>("String(gc_engine.getSpellChecker().getLemma('zzzzgrammalecte').length)"),
                 )
+                assertEquals(
+                    "nous avons mangé",
+                    js.evaluate<String>("new Verb('manger').conjugue(':Ip', ':1p', false, false, true, false, false)"),
+                )
+                assertEquals(
+                    "true",
+                    js.evaluate<String>("String(gc_engine.getSpellChecker().getMorph('portions').length > 1)"),
+                )
+                for (dictionary in listOf("fr-classic.json", "fr-reform.json", "fr-allvars.json")) {
+                    assertEquals(
+                        "true",
+                        js.evaluate<String>("__grammalecteAndroid.setDictionary('$dictionary')"),
+                    )
+                    assertEquals(
+                        "true",
+                        js.evaluate<String>("String(gc_engine.getSpellChecker().getLemma('mangeaient').includes('manger'))"),
+                    )
+                }
+                val url = "https://example.org/a?x=1&y=2"
+                val formattedUrl =
+                    js.evaluate<String>("new TextFormatter().formatText('$url')")
+                println("Formatter URL preservation: ${formattedUrl == url}")
+                val started = System.nanoTime()
+                repeat(100) {
+                    js.evaluate<String>("new TextFormatter().formatText('Un  exemple !')")
+                    js.evaluate<String>("conj.getConj('prendre', ':Ip', ':1s')")
+                    js.evaluate<String>("JSON.stringify(gc_engine.getSpellChecker().getLemma('portions'))")
+                }
+                println("300 warm linguistic evaluations: ${(System.nanoTime() - started) / 1_000_000} ms")
             }
         } finally {
             js.close()
