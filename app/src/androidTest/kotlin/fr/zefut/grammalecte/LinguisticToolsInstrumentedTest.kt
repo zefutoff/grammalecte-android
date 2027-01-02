@@ -20,6 +20,7 @@ class LinguisticToolsInstrumentedTest {
     fun probeVendoredLinguisticApis() {
         val assets = ApplicationProvider.getApplicationContext<Context>().assets
         fun readAsset(path: String): String = assets.open(path).bufferedReader().use { it.readText() }
+
         val baselineHeap = Debug.getNativeHeapAllocatedSize()
         val coldStart = System.nanoTime()
         val js =
