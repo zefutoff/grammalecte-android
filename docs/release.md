@@ -31,7 +31,7 @@ The expected artifact is:
 The initial validation produced identical unsigned APKs from two independent
 worktrees.
 
-The planned 1.1.0 stable source-tree release build configuration uses:
+The current main source-tree build configuration uses:
 
 - Gradle 9.6.1;
 - Android Gradle Plugin 9.5.3;
@@ -40,12 +40,12 @@ The planned 1.1.0 stable source-tree release build configuration uses:
 - compileSdk 37.1;
 - targetSdk 36;
 - minSdk 26;
-- Compose BOM 2026.11.01;
-- QuickJS-KT 1.1.0 (native revisions recorded in `third_party/quickjs-kt/UPSTREAM.json`);
+- Compose BOM 2026.12.00;
+- QuickJS-KT 1.1.3 (native revisions recorded in `third_party/quickjs-kt/UPSTREAM.json`);
 - Grammalecte 2.3.0;
 - Grammalecte commit 47af2080202e647110e5199ebd5d4b51d2bd51db.
 
-These values describe unshipped source-tree changes. The already-published signed `v1.0.0` APK was built from its earlier release tag; updating build documentation is not a new release.
+The published v1.1.0 tag uses QuickJS-KT 1.1.0 and Compose BOM 2026.11.01. Later dependency and documentation changes on main are not part of that release.
 
 Gradle dependency verification is enabled through
 `gradle/verification-metadata.xml`.
@@ -251,3 +251,7 @@ Official F-Droid inclusion remains subject to upstream review:
 https://gitlab.com/fdroid/fdroiddata/-/merge_requests/54224
 
 Do not move the published tag or replace its signed APK.
+
+## Latest stable release: v1.1.0
+
+Published on 2027-01-01, versionCode 6, exact source `6ae1db7923279626b831e345c6121beb5979af89`. See [release acceptance](releases/v1.1.0.md) and [F-Droid status](fdroid.md). Never move the tag or replace the published APK.
