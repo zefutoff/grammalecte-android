@@ -5,7 +5,6 @@ import android.os.Debug
 import android.util.Log
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-
 import com.dokar.quickjs.QuickJs
 import com.dokar.quickjs.binding.function
 import kotlinx.coroutines.Dispatchers
@@ -19,6 +18,7 @@ class LinguisticToolsInstrumentedTest {
     @Test
     fun probeVendoredLinguisticApis() {
         val assets = ApplicationProvider.getApplicationContext<Context>().assets
+
         fun readAsset(path: String): String = assets.open(path).bufferedReader().use { it.readText() }
 
         val baselineHeap = Debug.getNativeHeapAllocatedSize()
