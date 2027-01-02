@@ -43,6 +43,21 @@ class LinguisticToolsResearchTest {
                     js.evaluate<String>("new TextFormatter().formatTextRule('Un  exemple', 'between_words')"),
                 )
                 assertEquals(
+                    "Bonjour\u00a0!",
+                    js.evaluate<String>("new TextFormatter().formatTextRule('Bonjour !', 'nbsp_before_punctuation')"),
+                )
+                assertEquals(
+                    "Un exemple",
+                    js.evaluate<String>(
+                        "new TextFormatter().formatTextRule(" +
+                            "new TextFormatter().formatTextRule('Un  exemple', 'between_words'), 'between_words')",
+                    ),
+                )
+                assertEquals(
+                    "mangeons",
+                    js.evaluate<String>("conj.getConj('manger', ':Ip', ':1p')"),
+                )
+                assertEquals(
                     "je prends",
                     js.evaluate<String>("'je ' + conj.getConj('prendre', ':Ip', ':1s')"),
                 )
@@ -57,6 +72,14 @@ class LinguisticToolsResearchTest {
                 assertEquals(
                     "true",
                     js.evaluate<String>("String(gc_engine.getSpellChecker().getLemma('portions').includes('porter'))"),
+                )
+                assertEquals(
+                    "true",
+                    js.evaluate<String>("String(gc_engine.getSpellChecker().getLemma('portions').includes('portion'))"),
+                )
+                assertEquals(
+                    "0",
+                    js.evaluate<String>("String(gc_engine.getSpellChecker().getLemma('zzzzgrammalecte').length)"),
                 )
             }
         } finally {
