@@ -2,11 +2,17 @@
 
 > **Latest verified checkpoint:** 2027-01-02 (Europe/Paris).
 > **Repository:** https://github.com/zefutoff/grammalecte-android
-> **Reference `main` commit:** `caeed3ea2c7f94c3c15026876590b6d35c5ac48d` (physically accepted dependency maintenance checkpoint).
+> **Reference `main` commit:** `215d0f72df704ac19632ca83adf102e963c640a2` (F-Droid submission checkpoint).
 > **Historical context:** Earlier 2026-12-03, 2026-12-01, 2026-11-30, 2026-11-27 (keyboard compatibility), 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
 > **Change policy:** Verify live GitHub state before operations; this documentation records evidence, not approval to merge, close issues, release builds or change CI.
 
-## Current operational checkpoint — 2027-01-02 (dependency maintenance)
+## Current operational checkpoint — 2027-01-02 (F-Droid resubmission)
+
+- GitLab MR [!54224](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/54224) reopened; fork commit `6d6f51106f14a20d8396e3a254fc6c907b804b0e` targets published stable 1.1.0/code 6. [Pipeline 3273865406](https://gitlab.com/Zefut/fdroiddata/-/pipelines/3273865406) passed all nine jobs. Independent build verified reference APK, allowed signer and v2/v3 signatures; unsigned SHA-256 `7544e59508f813c5d40211d549c6042329073e4aa02cae3cc12ccaf6807c25d0`.
+- Eligibility exception requested in GitLab note 4619943841, citing 280 APK downloads (not unique users). Await maintainer decision; daily monitoring enabled. #85 and #141 remain open; no catalog inclusion yet.
+- #157 merged at `215d0f72df704ac19632ca83adf102e963c640a2`; post-merge CI and CodeQL passed. Separate linguistic-tools investigation #158/#159 is not part of F-Droid submission.
+
+## Historical operational checkpoint — 2027-01-02 (dependency maintenance)
 
 - #155 merged at `3a72b501119440eb4be775817b9275124b7aace2`; post-merge CI and CodeQL passed. F-Droid recipe targets the immutable published v1.1.0 tag; upstream validation and submission remain pending.
 - #152 merged at `20c1bf6eba3ccf63c01d8f8e502d0313f71cd524`; four PR workflows and post-merge CI/CodeQL passed. CodeQL action v4.39.7.
