@@ -102,14 +102,16 @@ class LinguisticToolsResearchTest {
                 val url = "https://example.org/a?x=1&y=2"
                 val formattedUrl =
                     js.evaluate<String>("new TextFormatter().formatText('$url')")
-                println("Formatter URL preservation: ${formattedUrl == url}")
+                assertEquals(url, formattedUrl)
+                js.evaluationTimeoutMillis = 2_000L
                 val started = System.nanoTime()
                 repeat(100) {
                     js.evaluate<String>("new TextFormatter().formatText('Un  exemple !')")
                     js.evaluate<String>("conj.getConj('prendre', ':Ip', ':1s')")
                     js.evaluate<String>("JSON.stringify(gc_engine.getSpellChecker().getLemma('portions'))")
                 }
-                println("300 warm linguistic evaluations: ${(System.nanoTime() - started) / 1_000_000} ms")
+                val elapsedMillis = (System.nanoTime() - started) / 1_000_000
+                org.junit.Assert.assertTrue("300 warm evaluations took $elapsedMillis ms", elapsedMillis < 30_000)
             }
         } finally {
             js.close()
