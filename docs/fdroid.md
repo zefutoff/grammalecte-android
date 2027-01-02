@@ -1,9 +1,6 @@
 # F-Droid inclusion status
 
-Grammalecte Android has published signed releases v1.0.0-rc1 and
-v1.0.0 on GitHub. F-Droid inclusion is a separate milestone. The last
-recorded upstream request was closed without merging on 2026-11-03;
-current catalog inclusion has not been independently verified.
+Stable v1.0.0 and v1.1.0 are published on GitHub. F-Droid inclusion is a separate milestone and remains pending.
 
 ## Upstream store metadata
 
@@ -97,56 +94,16 @@ The final F-Droid recipe can now define:
 - the expected APK signing certificate;
 - the Gradle release build procedure.
 
-The developer-signed `v1.0.0-rc1` (versionCode 2) and stable `v1.0.0`
-(versionCode 3) APKs are published on GitHub. The existing submission
-references RC1, not the stable tag or the current development tree.
-F-Droid must independently rebuild and verify matching APK contents
-before distributing that developer-signed binary.
+The renewed upstream recipe targets stable v1.1.0 (versionCode 6), exact source `6ae1db7923279626b831e345c6121beb5979af89`, using JDK 17 and Python 3. The original signer is unchanged.
 
 ## Upstream inclusion request
 
-The submitted F-Droid recipe is tracked in:
-
-https://gitlab.com/fdroid/fdroiddata/-/merge_requests/54224
-
-The submission uses:
-
-- application ID `fr.zefut.grammalecte`;
-- release candidate `1.0.0-rc1`, versionCode 2;
-- a pinned source commit and signing certificate;
-- reproducible unsigned APK compilation;
-- tag-based update checking.
-
-The inclusion pipeline passed its build, APK, lint, source,
-metadata formatting and update-check jobs. The last monitor snapshot in
-[issue #85](https://github.com/zefutoff/grammalecte-android/issues/85)
-records state `closed`, merge status `not_open`, pipeline `success`
-(#3014485243), and last update 2026-11-03 17:19 UTC. The closure reason
-and current upstream state have not been independently established.
-A successful pipeline is not inclusion approval.
+On 2027-01-02, [MR !54224](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/54224) was reopened. [Pipeline 3273865406](https://gitlab.com/Zefut/fdroiddata/-/pipelines/3273865406) passed all nine jobs, including independent build and verification against the published signed APK and allowed signer. The previous closure concerned project age; an eligibility exception was requested based on 280 APK downloads (not unique users). Daily monitoring is active. Catalog inclusion remains pending maintainer review.
 
 ## Remaining work
 
-The maintainer plans to renew the submission in late December 2026,
-subject to confirming the applicable waiting period and upstream feedback.
-The stable v1.0.0 release was published on 2026-10-31; three calendar
-months from that date fall on 2027-01-31. The starting date of any
-upstream waiting period must be confirmed before resubmission.
+1. Address upstream feedback and obtain inclusion approval.
+2. Verify actual catalog publication and distributed APK.
+3. Verify subsequent signature-compatible updates.
 
-1. Read the upstream closure feedback and confirm whether to reopen the
-   original MR or submit a replacement; do not assume why it closed.
-2. Select an immutable published release tag and update the recipe as
-   appropriate, including its source commit, version, APK URL and certificate.
-   Do not point the recipe at unreleased main or reuse a published version
-   for changed code.
-3. Re-run reproducibility and metadata validation against that signed APK.
-4. Address upstream feedback, obtain approval and verify actual catalog publication.
-5. Verify the distributed APK and subsequent signature-compatible updates.
-
-The existing monitor targets the closed MR. Scheduled polling is paused
-while the submission is deferred; manual dispatch remains available.
-Restore or retarget scheduled monitoring only after the renewed upstream
-submission is made.
-See issue #85 for tracking.
-
-Passing CI alone does not imply acceptance into the official catalog.
+See [issue #85](https://github.com/zefutoff/grammalecte-android/issues/85). Passing CI does not imply catalog inclusion. Do not change the published tag or APK.
