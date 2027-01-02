@@ -6,9 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Update QuickJS-KT to 1.1.3 and Compose BOM to 2026.12.00 (#146).
+- Update ktlint to 15.0.0 (#147) and GitHub Actions dependencies (#152).
+
 ## [1.1.0]
 
-Stable release preparation; not published until signed acceptance.
+Published on 2027-01-01 (versionCode 6).
 
 ### Added
 
@@ -97,7 +102,7 @@ Internal signed candidate; API 26 and physical upgrade acceptance recorded on 20
 - GrapheneOS Android 17 native spell-checker issue on a physical
   Pixel 9 was subsequently attributed to FUTO Keyboard (#34); switching
   to AOSP restored suggestions. The upstream restriction remains open
-  (futo-org/android-keyboard#1334). The diagnostic is added in Unreleased.
+  (futo-org/android-keyboard#1334). The diagnostic was added in v1.1.0.
 - Samsung Messages can append PROCESS_TEXT results instead of
   replacing the selection (#50); IME replacement is the tested fallback.
 
