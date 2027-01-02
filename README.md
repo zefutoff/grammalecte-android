@@ -8,18 +8,17 @@ A local, open-source French spelling and grammar checker for Android, powered by
 
 All correction runs on-device. The application does not request the Android `INTERNET` permission and does not use a cloud API or LLM.
 
-> **Project status:** **1.0.0** is the first published stable release.
-> The signed APK passed reproducibility checks and official RC1-to-stable
-> upgrade acceptance on Android 8.0. Compatibility investigations continue.
+> **Project status:** **1.1.0** is the latest stable release, published January 1, 2027. F-Droid independently reproduced the release; [inclusion review](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/54224) is pending. The app is not yet in the official F-Droid catalog.
 
 ## Download
 
-**[Download Grammalecte Android 1.0.0](https://github.com/zefutoff/grammalecte-android/releases/tag/v1.0.0)**
+**[Download Grammalecte Android 1.1.0](https://github.com/zefutoff/grammalecte-android/releases/tag/v1.1.0)**
 
 The release provides:
 
 - a signed Android APK;
 - a CycloneDX software bill of materials (SBOM);
+- a runtime audit report and license bundle;
 - a `SHA256SUMS` file for integrity verification.
 
 The application supports **Android 8.0 (API 26) and later**.
@@ -34,8 +33,9 @@ with a different certificate. Back up application data before uninstalling
 an existing development build. The preferences export does not include
 personal dictionary entries.
 
-This is the **first stable release**. See the release notes for known
-compatibility limitations, including issues #34 and #50.
+See the [v1.1.0 release notes](docs/releases/v1.1.0.md) for changes and compatibility limitations. The release includes Material 3 screens, guided setup, searchable and editable personal dictionary entries and keyboard compatibility diagnostics.
+
+[Current application screenshots](fastlane/metadata/android/fr-FR/images/phoneScreenshots/)
 
 
 ## Current integration
@@ -115,14 +115,14 @@ Regeneration is only required when deliberately updating or rebuilding the vendo
 Development requirements:
 
 - JDK 17;
-- Android SDK 36 with Android Build Tools;
+- Android SDK 37.1 with Android Build Tools (target SDK 36, minimum API 26);
 - Git;
 - GNU Make;
 - ShellCheck;
 - curl;
 - Node.js 20+.
 
-Python 3.11 is only required when regenerating the vendored Grammalecte assets.
+Python 3 is required for quality checks and release license packaging. Python 3.11 is required for regenerating the vendored Grammalecte assets.
 
 The Gradle wrapper is committed to the repository and is the source of truth for the Gradle version.
 
@@ -203,7 +203,7 @@ Once enabled in Android's keyboard/input-method settings:
 3. review and apply the proposed corrections;
 4. switch back to the usual keyboard.
 
-The first-run setup guide, activation status screen and keyboard-return workflow are implemented. Compatibility improvements continue based on release-candidate testing and reported issues.
+The first-run setup guide, activation status screen and keyboard-return workflow are implemented. Compatibility improvements continue based on device testing and reported issues.
 
 ## Privacy invariant
 
