@@ -1,6 +1,7 @@
 package fr.grammalecteandroid.engine
 
 import com.dokar.quickjs.QuickJs
+import com.dokar.quickjs.binding.function
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -23,7 +24,12 @@ class LinguisticToolsResearchTest {
         try {
             js.function<String, String>("__androidReadAsset") { path -> Files.readString(root.resolve(path)) }
             runBlocking {
-                js.evaluate<Any?>("globalThis.self = globalThis; globalThis.console = {log(){}, warn(){}, error(v){throw Error(String(v));}};")
+                js.evaluate<Any?>(
+                    """
+                    globalThis.self = globalThis;
+                    globalThis.console = {log(){}, warn(){}, error(v){throw Error(String(v));}};
+                    """.trimIndent(),
+                )
                 js.evaluate<Any?>(Files.readString(root.resolve(GrammalecteScriptBundle.HELPER_SCRIPT)))
                 js.evaluate<Any?>("helpers.loadFile = path => __androidReadAsset(path);")
                 for (script in GrammalecteScriptBundle.scriptsAfterHelpers) {
