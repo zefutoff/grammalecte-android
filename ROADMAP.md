@@ -142,17 +142,19 @@ from assumptions about Android or vendor implementations.
 - [x] Review Android package namespace before stable release
 - [x] Final third-party license review
 - [x] First stable release (GitHub v1.0.0)
-- [ ] Obtain F-Droid catalog inclusion; the last recorded upstream MR !54224 is closed, not merged ([#85](https://github.com/zefutoff/grammalecte-android/issues/85)). Target late December 2026, subject to confirming the waiting-period start; verify closure feedback and choose the submission path before changing the recipe. See [F-Droid status](docs/fdroid.md).
+- [x] Publish stable v1.1.0 on GitHub (2027-01-01).
+- [x] Renew F-Droid submission and pass all nine independent pipeline jobs.
+- [ ] Obtain F-Droid catalog inclusion; MR !54224 reopened, eligibility exception requested, awaiting review (#85). See [F-Droid status](docs/fdroid.md).
 
-## Phase 6 — Post-v1.0.0 maintenance and next release
+## Phase 6 — Post-v1.1.0 maintenance and next release
 
-Current priorities (2026-12-01; see [PROJECT_STATE.md](PROJECT_STATE.md)):
+Current priorities (2027-01-02; see [PROJECT_STATE.md](PROJECT_STATE.md)):
 
-- [ ] Searchable personal dictionary with dedicated add action ([#136](https://github.com/zefutoff/grammalecte-android/issues/136)): implement in its own PR, automated checks and physical DEV acceptance with a populated dictionary.
+- [x] Searchable personal dictionary with dedicated add action (#136), physically accepted and published in v1.1.0.
 - [ ] Broaden physical-device coverage across supported Android versions and host apps as devices become available.
 - [ ] Review dependency updates independently through Dependabot; preserve strict checksum verification, offline operation and APK permission checks.
-- [ ] Prepare the renewed F-Droid submission for late December 2026, subject to eligibility confirmation (#85); keep scheduled polling paused until submission.
-- [ ] Prepare the next release only after scope and acceptance are agreed: choose a new versionName/versionCode, update release notes and Fastlane metadata, validate signed upgrade and reproducibility/SBOM, and publish from an immutable tag. Never replace the published v1.0.0 APK with modified code.
+- [ ] Follow F-Droid maintainer review (#85); daily monitoring active.
+- [ ] Prepare the next release only after scope and acceptance are agreed: choose a new versionName/versionCode, update release notes and Fastlane metadata, validate signed upgrade and reproducibility/SBOM, and publish from an immutable tag. Never replace the published v1.1.0 APK with modified code.
 
 Samsung Messages #50 remains an understood limitation, not a release fix.
 A code merge, physical DEV acceptance, signed publication and F-Droid
