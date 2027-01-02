@@ -2,7 +2,7 @@
 
 > **Latest verified checkpoint:** 2027-01-02 (Europe/Paris).
 > **Repository:** https://github.com/zefutoff/grammalecte-android
-> **Reference `main` commit:** `0ef3230a20bc5f36741a96cde8e84ecd40331cb7` (dependency maintenance checkpoint).
+> **Reference `main` commit:** `caeed3ea2c7f94c3c15026876590b6d35c5ac48d` (physically accepted dependency maintenance checkpoint).
 > **Historical context:** Earlier 2026-12-03, 2026-12-01, 2026-11-30, 2026-11-27 (keyboard compatibility), 2026-11-24 (rule settings and dictionary), 2026-11-22, 2026-11-21, 2026-11-15 and 2026-11-07 checkpoints below are retained for traceability; their former status statements are not current.
 > **Change policy:** Verify live GitHub state before operations; this documentation records evidence, not approval to merge, close issues, release builds or change CI.
 
@@ -11,8 +11,8 @@
 - #155 merged at `3a72b501119440eb4be775817b9275124b7aace2`; post-merge CI and CodeQL passed. F-Droid recipe targets the immutable published v1.1.0 tag; upstream validation and submission remain pending.
 - #152 merged at `20c1bf6eba3ccf63c01d8f8e502d0313f71cd524`; four PR workflows and post-merge CI/CodeQL passed. CodeQL action v4.39.7.
 - #147 merged at `b1a358f333dd518119d6cf5e27b44caa10cbca72`; ktlint 15.0.0, all PR checks passed.
-- #146 merged at `0ef3230a20bc5f36741a96cde8e84ecd40331cb7`; final PR CI 53299515017, CodeQL 53299515042 and instrumentation 53299515052 passed. QuickJS-KT 1.1.3, Compose BOM 2026.12.00, Kotlin retained at 2.4.21 because CodeQL rejects 2.5.0. Combined verification metadata has 973 components. QuickJS provenance updated. Post-merge checks and physical runtime acceptance pending. Published APK unchanged.
-- Next: verify post-merge checks, physical DEV runtime smoke, validate F-Droid recipe against the published tag, submit upstream. #85 and #141 remain open.
+- #146 merged at `0ef3230a20bc5f36741a96cde8e84ecd40331cb7`; final PR CI 53299515017, CodeQL 53299515042 and instrumentation 53299515052 passed. QuickJS-KT 1.1.3, Compose BOM 2026.12.00, Kotlin retained at 2.4.21 because CodeQL rejects 2.5.0. Combined verification metadata has 973 components. QuickJS provenance updated. Post-merge CI and CodeQL passed for #147, #146 and #156. On 2027-01-02 maintainer confirmed 7/7 physical DEV smoke checks at `caeed3ea2c7f94c3c15026876590b6d35c5ac48d`: startup, native spelling, grammar, selected-text correction, keyboard suggestions/correction, offline operation and visual regression check. Published APK unchanged.
+- Next: validate F-Droid recipe against the published tag, submit upstream. #85 and #141 remain open.
 
 ## Historical operational checkpoint — 2027-01-01 (v1.1.0 published)
 
