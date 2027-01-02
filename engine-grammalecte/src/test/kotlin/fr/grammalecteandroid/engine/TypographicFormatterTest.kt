@@ -28,4 +28,14 @@ class TypographicFormatterTest {
             engine.close()
         }
     }
+
+    private class FileAssetTextLoader(
+        private val root: Path,
+    ) : AssetTextLoader {
+        override fun readText(path: String): String {
+            val file = root.resolve(AssetPathNormalizer.normalize(path)).normalize()
+            check(file.startsWith(root))
+            return Files.readString(file)
+        }
+    }
 }
