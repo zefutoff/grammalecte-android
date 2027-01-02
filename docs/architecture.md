@@ -298,7 +298,7 @@ Because the application can operate as an input method, preserving this offline-
 ## Compatibility target
 
 - minimum Android API: 26;
-- compile SDK: 37;
+- compile SDK: 37.1;
 - target SDK: 36;
 - French correction engine: Grammalecte 2.3.0;
 - grammar-specific Android result attributes where supported by the platform;

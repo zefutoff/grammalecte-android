@@ -3,7 +3,7 @@
 This document lists third-party components included in or used at runtime by
 Grammalecte Android.
 
-Test-only dependencies and build-only tools are not listed here.
+Test-only dependencies and build-only tools are not listed here. This inventory describes the current source tree; published releases retain the notices and SBOM from their immutable tags.
 
 ## Grammalecte
 
@@ -31,10 +31,10 @@ Upstream Grammalecte license files are preserved under:
 
 - Project: quickjs-kt
 - Upstream: https://github.com/dokar3/quickjs-kt
-- Maven artifact: `io.github.dokar3:quickjs-kt:1.1.0`
-- Android artifact: `io.github.dokar3:quickjs-kt-android:1.1.0`
-- Version: 1.1.0
-- Upstream tag revision reviewed: `7f9b064228a290012309b66bfca10698189ebce6`
+- Maven artifact: `io.github.dokar3:quickjs-kt:1.1.3`
+- Android artifact: `io.github.dokar3:quickjs-kt-android:1.1.3`
+- Version: 1.1.3
+- Upstream tag revision reviewed: `f2d55d019c32d41ae7f55f51b855821385fc9e96`
 - License: Apache-2.0
 - Purpose: Kotlin/Android binding used to execute the embedded Grammalecte JavaScript engine
 
@@ -48,7 +48,7 @@ QuickJS-KT embeds the QuickJS native engine.
 
 - Project: QuickJS
 - Upstream: https://github.com/bellard/quickjs
-- Commit used by QuickJS-KT 1.1.0:
+- Commit used by QuickJS-KT 1.1.3:
   `25197744030a9659b5a6e6f861ae78981b5fce07`
 - Upstream VERSION: 2026-06-04
 - License: MIT
@@ -64,7 +64,7 @@ QuickJS-KT uses c-vector in its JNI/native binding layer.
 
 - Project: c-vector
 - Upstream: https://github.com/eteran/c-vector
-- Commit used by QuickJS-KT 1.1.0:
+- Commit used by QuickJS-KT 1.1.3:
   `774773d4cb1e66dd736e90e7f482d4f22af464c6`
 - License: MIT
 - Copyright: Evan Teran
@@ -73,7 +73,7 @@ License text:
 
     third_party/licenses/c-vector/LICENSE
 
-The upstream v1.1.0 Git tree and CMake configuration confirm these native revisions. QuickJS changed since v1.0.18; c-vector did not. The QuickJS-KT and QuickJS license blobs match the committed license texts exactly; c-vector matches after whitespace normalization. Machine-readable provenance is recorded in `third_party/quickjs-kt/UPSTREAM.json`. Published Maven artifact provenance is checked separately by the release audit, including an independent Maven Central AAR download and SHA-256 comparison. This is not a source-to-binary rebuild of QuickJS-KT.
+The upstream v1.1.3 Git tree and CMake configuration confirm these native revisions. Both native revisions are unchanged from QuickJS-KT 1.1.0. The QuickJS-KT and QuickJS license blobs match the committed license texts exactly; c-vector matches after whitespace normalization. Machine-readable provenance is recorded in `third_party/quickjs-kt/UPSTREAM.json`. Published Maven artifact provenance is checked separately by the release audit, including an independent Maven Central AAR download and SHA-256 comparison. This is not a source-to-binary rebuild of QuickJS-KT.
 
 ## Kotlin standard library
 
@@ -132,7 +132,7 @@ License text:
 - Project: AndroidX / Jetpack Compose / Material 3
 - Upstream: https://android.googlesource.com/platform/frameworks/support/
 - Maven groups: `androidx.*`
-- Compose BOM: `androidx.compose:compose-bom:2026.11.01`
+- Compose BOM: `androidx.compose:compose-bom:2026.12.00`
 - Activity Compose: 1.13.0
 - Exact resolved Compose, Material and Lifecycle versions: see the generated release runtime SBOM. The candidate inventory and notices must be reviewed before publication.
 - License: Apache-2.0

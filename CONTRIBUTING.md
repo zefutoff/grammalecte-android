@@ -13,14 +13,14 @@ User-facing application strings may remain in French where appropriate.
 Requirements:
 
 - JDK 17;
-- Android SDK 36 with Android Build Tools;
+- Android SDK 37.1 with Android Build Tools (target SDK 36, minimum API 26);
 - Git;
 - GNU Make;
 - ShellCheck;
 - curl;
 - Node.js 20+.
 
-Python 3.11 is additionally required when regenerating the vendored Grammalecte engine.
+Python 3 is required for quality checks and release license packaging. Python 3.11 is required for regenerating the vendored Grammalecte engine.
 
 Clone the repository and run the same checks used by CI:
 

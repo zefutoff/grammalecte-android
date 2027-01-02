@@ -7,50 +7,12 @@ It is not the official fdroiddata repository.
 
 ## Target release
 
-- Application ID: fr.zefut.grammalecte
-- Version: 1.0.0-rc1
-- Version code: 2
-- Source commit: 4beb0c088745ea76c493e6e27ccc874f75713fdd
-- Upstream signed APK: GitHub Release v1.0.0-rc1
+The renewed upstream recipe targets stable v1.1.0 (versionCode 6), exact source `6ae1db7923279626b831e345c6121beb5979af89`, using JDK 17 and Python 3. The original signer is unchanged.
 
-## Reproducibility
+Application ID: `fr.zefut.grammalecte`. The historical RC1 recipe is retained locally for traceability.
 
-The candidate recipe rebuilds the unsigned APK from the
-exact release commit using Gradle and JDK 17.
+## Validation and submission
 
-F-Droid must compare the resulting unsigned APK against
-the published upstream signed APK, using its own
-reproducible-build verification process.
+On 2027-01-02, [MR !54224](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/54224) was reopened. [Pipeline 3273865406](https://gitlab.com/Zefut/fdroiddata/-/pipelines/3273865406) passed all nine jobs, including independent build and verification against the published signed APK and allowed signer. The previous closure concerned project age; an eligibility exception was requested based on 280 APK downloads (not unique users). Daily monitoring is active. Catalog inclusion remains pending maintainer review.
 
-The upstream signing certificate is pinned in the recipe.
-
-## Local validation
-
-- `fdroid lint`: passed.
-- `fdroid scanner`: zero problems.
-- `fdroid build --test`: passed for versionCode 2.
-- The rebuilt APK was successfully verified against
-  the published developer-signed RC1 APK.
-
-## Official F-Droid submission
-
-The recipe has been submitted upstream:
-
-https://gitlab.com/fdroid/fdroiddata/-/merge_requests/54224
-
-The F-Droid GitLab CI pipeline passed, including the
-release build, APK checks, source scan, lint, metadata
-formatting and automatic update checks.
-
-The code quality report contains one minor finding
-for the intentional Android InputMethod service and
-six informational findings.
-
-Final inclusion remains subject to F-Droid maintainer
-review and acceptance.
-
-This repository retains a copy of the reviewed recipe.
-The authoritative version after inclusion will be the
-one maintained in fdroiddata.
-
-No published Git tag or release artifact is modified.
+See [F-Droid status](../docs/fdroid.md). The authoritative recipe after inclusion will be maintained in fdroiddata. No published tag or release artifact is modified.
