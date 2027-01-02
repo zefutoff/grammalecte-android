@@ -112,6 +112,8 @@ dependencies {
     implementation(project(":engine-grammalecte"))
 
     androidTestImplementation(project(":engine-grammalecte"))
+    androidTestImplementation(libs.quickjs)
+    androidTestImplementation(libs.coroutines.core)
     androidTestImplementation(libs.androidx.test.core)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.rules)
