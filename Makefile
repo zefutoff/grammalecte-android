@@ -82,6 +82,7 @@ instrumented:
 	python3 tools/instrumentation_results.py prepare app
 	$(GRADLE) --no-daemon --no-parallel :app:connectedDevAndroidTest
 	python3 tools/instrumentation_results.py verify app
+	adb logcat -d -s LinguisticResearch:I '*:S'
 
 refresh-verification-metadata:
 	$(GRADLE) --no-daemon --refresh-dependencies --write-verification-metadata sha256 \
