@@ -109,7 +109,7 @@ class GrammalecteQuickJsEngine internal constructor(
                     (() => {
                         const formatter = new TextFormatter();
                         const rules = $formatterRules;
-                        return $encodedText.split(/(\\S*[:@]\\S*|\\S*www\\.\\S*|\\S*\x60\\S*)/gi)
+                        return $encodedText.split(/(\x60[^\x60]*\x60|\S*(?:[a-z][a-z0-9+.-]*:\/\/|@|www\.)\S*)/gi)
                             .map((part, index) => index % 2 ? part :
                                 rules.reduce((value, rule) => formatter.formatTextRule(value, rule), part))
                             .join("");
